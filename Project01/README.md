@@ -159,6 +159,14 @@ $$d_{stop} = \max\big(\,L_{front} + d_{brake} + m,\;\; \sqrt{(L/2)^2 + (W/2)^2} 
   <img src="docs/algorithm.png" width="520">
 </p>
 
+<details>
+<summary>Overleaf 작성 화면</summary>
+
+<p align="center">
+  <img src="images/project01_overleaf.png" width="90%">
+</p>
+</details>
+
 ### 4.1 상태 전이
 
 | 현재 상태 | 조건 (위에서부터 검사) | 다음 상태 | 바퀴 출력 |
