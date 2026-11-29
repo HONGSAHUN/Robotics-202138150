@@ -35,7 +35,7 @@ const float LIDAR_TO_FRONT_MM = 52.5;
 const float LIDAR_TO_REAR_MM  = 171.1;
 const float BRAKE_DIST_MM     = 20.0;
 
-const float STOP_MARGIN_MM = 50.0;
+const float STOP_MARGIN_MM = 100.0;
 const float SIDE_MARGIN_MM = 30.0;
 
 const float STOP_BY_BRAKE = LIDAR_TO_FRONT_MM + BRAKE_DIST_MM + STOP_MARGIN_MM;
