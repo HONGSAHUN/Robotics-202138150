@@ -14,9 +14,13 @@ ESP32에 연결한 2D LiDAR의 360° 거리 데이터만으로 장애물을 피�
 
 **장애물 회피 주행** (`videos/project01_oa.mp4`)
 
+https://github.com/user-attachments/assets/22642cdf-7ba9-4383-8c4a-bc9198b1d56a
+
 <br>
 
 **회피 주행** (`videos/project01_move.mp4`)
+
+https://github.com/user-attachments/assets/c7ac08cd-5385-4086-874c-f30523bdc11e
 
 <br>
 
@@ -310,6 +314,7 @@ $$d_{stop} = \max\big(\,L_{front} + d_{brake} + m,\;\; \sqrt{(L/2)^2 + (W/2)^2} 
 
 **정지 시 밀림 거리 측정 (슬로모션)** (`videos/project01_slowmotion.mp4`)
 
+https://github.com/user-attachments/assets/aefefe6b-ebbf-41d5-9f9c-170428e374a6
 
 **손 실험 (정면에 손을 대고 `lidar_test.ino`로 확인)**
 
@@ -351,7 +356,7 @@ $$d_{stop} = \max\big(\,L_{front} + d_{brake} + m,\;\; \sqrt{(L/2)^2 + (W/2)^2} 
 
 **코너 탈출** (`videos/project01_corner.mp4`)
 
-`TODO: project01_corner.mp4 주소`
+https://github.com/user-attachments/assets/3a7a256a-4afa-4eb9-be1f-1e706aeafa04
 
 **관찰**
 - 코너에서 좌우 반복 회전 없이 빠져나감. 회전 방향을 TURN 진입 시 한 번만 정하고, 재출발 거리(정지 + 100mm)까지 계속 돌기 때문으로 판단 (3.4의 기본 회피 한계 해결)
