@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+
+\usepackage[paperwidth=12cm, paperheight=18cm, margin=8mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath, amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\captionsetup[algorithm]{labelsep=colon, font=normalsize}
+
+\pagestyle{empty}
+
+\newcommand{\FWD}{\textsc{Forward}}
+\newcommand{\TRN}{\textsc{Turn}}
+\newcommand{\BCK}{\textsc{Backup}}
+
+\begin{document}
+
+\begin{algorithm}[t]
+\caption{Obstacle Avoidance Control Step}
+\begin{algorithmic}[1]
+\State \textbf{Input:}
+\State \hspace{1em} $d[0..359]$ \Comment{LiDAR scan [mm]}
+\State \hspace{1em} $s,\ \sigma,\ t$ \Comment{state, turn dir, time in state}
+\State \textbf{Output:}
+\State \hspace{1em} $(u_L, u_R)$ \Comment{wheel PWM}
+\State $f := \Call{CorridorFront}{d}$
+\State $f_L := D_{\min}(26, 70)$,\ \ $f_R := D_{\min}(-70, -26)$
+\State $s_L := D_{\mathrm{avg}}(30, 100)$,\ \ $s_R := D_{\mathrm{avg}}(-100, -30)$
+\State $r := D_{\min}(\pm 160, 180)$
+\If{$s = \FWD$}
+  \If{$f < d_{\mathrm{stop}}$}
+    \If{$s_L < d_{\mathrm{stop}}$ \textbf{and} $s_R < d_{\mathrm{stop}}$}
+      \State $s := \BCK$
+    \Else
+      \State $\sigma := \Call{ChooseDir}{s_L, s_R}$;\ \ $s := \TRN$
+    \EndIf
+  \ElsIf{$f_L < d_{\mathrm{side}}$}
+    \State $(u_L, u_R) := (v_f,\ v_f - \Delta)$
+  \ElsIf{$f_R < d_{\mathrm{side}}$}
+    \State $(u_L, u_R) := (v_f - \Delta,\ v_f)$
+  \Else
+    \State $(u_L, u_R) := (v_f,\ v_f)$
+  \EndIf
+\ElsIf{$s = \TRN$}
+  \State $(u_L, u_R) := (-\sigma v_t,\ \sigma v_t)$
+  \If{$f > d_{\mathrm{clear}}$}
+    \State $s := \FWD$
+  \ElsIf{$t > T_{\mathrm{turn}}$}
+    \State $s := \BCK$
+  \EndIf
+\ElsIf{$s = \BCK$}
+  \If{$r < d_{\mathrm{stop}}$ \textbf{or} $t \ge T_{\mathrm{back}}$}
+    \State $\sigma := \Call{ChooseDir}{s_L, s_R}$;\ \ $s := \TRN$
+  \Else
+    \State $(u_L, u_R) := (-v_b,\ -v_b)$
+  \EndIf
+\EndIf
+\State \textbf{if} $s$ changed \textbf{then} stop motors, $t := 0$
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
