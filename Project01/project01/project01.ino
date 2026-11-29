@@ -58,9 +58,9 @@ const AngleRange BODY_MASK[] = {
 const int BODY_MASK_COUNT = sizeof(BODY_MASK) / sizeof(BODY_MASK[0]);
 
 // PWM
-const int FORWARD_SPEED = 150;
-const int TURN_SPEED    = 150;
-const int BACKUP_SPEED  = 150;
+const int FORWARD_SPEED = 140;
+const int TURN_SPEED    = 170;
+const int BACKUP_SPEED  = 130;
 const int VEER_DELTA    = 60;
 
 // ms
