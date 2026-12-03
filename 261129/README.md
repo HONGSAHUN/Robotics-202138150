@@ -320,20 +320,13 @@ ros2 run tf2_ros tf2_echo odom base_scan
 
 | 이론 | 코드에서 쓰인 곳 | 쓴 이유 |
 |---|---|---|
-| TF 프레임 관계 (부모, 자식, translation, rotation) | `tf_static.py`, `tf_dynamic.py`의 `TransformStamped` | 가상 로봇의 센서 장착 위치와 몸체 이동을 프레임 관계로 표현 |
-| Static TF | `tf_static.py` (`StaticTransformBroadcaster`) | 몸체에 고정된 라이다, IMU는 상대 변환이 안 바뀌어서 한 번만 발행 |
-| Dynamic TF | `tf_dynamic.py` (`TransformBroadcaster`, 0.1 s 타이머) | 움직이는 몸체는 상대 변환이 계속 바뀌어서 주기적으로 발행 |
-| Buffer / Listener | 세 Listener 계열 노드의 `tf2_ros.Buffer`, `TransformListener` | 받은 TF를 보관해 두었다가 필요할 때 `transform()`으로 변환 요청 |
-| 좌표 변환의 방향 (−t, Rᵀ) | `tf_listener.py` 결과 해석 | 몸체 원점이 라이다 기준 (−0.2, −0.3, −1.0)으로 나오는 이유 |
-| PointStamped | `tf_listener.py`, `tf_listener_copy.py`, `lidar_mapper.py` | 좌표와 기준 프레임을 같이 담아야 변환할 수 있음 |
-| LaserScan → 점 좌표 | `tf_listener_copy.py`, `lidar_mapper.py`의 `angle_min + i * angle_increment` | 거리 배열을 센서 프레임 (x, y)로 바꾼 뒤 TF 적용 |
-| 유효 범위 처리 | `lidar_mapper.py`의 `range_min < distance < range_max` | `inf`, 범위 밖 값은 빼고, 각도는 원래 인덱스로 계산 |
-| 콜백 vs 타이머 | 타이머: `tf_dynamic.py`, `tf_listener.py` / 스캔 콜백: `tf_listener_copy.py`, `lidar_mapper.py` | 주기 작업과 관측 처리를 실행 계기에 맞게 나눔 |
-| 고정 프레임에 관측 누적 | `lidar_mapper.py`에서 `odom`으로 변환한 뒤 `self.points`에 저장 | 로봇이 움직여도 같은 기준에 점을 모음 |
-| RViz Fixed Frame | TF 표시, 매퍼 결과 확인 | 보는 기준만 바뀌고 저장된 좌표는 그대로임을 확인 |
-| SLAM, map / odom 프레임 | SLAM Toolbox 실행, `view_frames` 결과 | `map → odom`이 drift 보정을 맡는 구조 확인 |
-| Online / Async SLAM | `online_async_launch.py` | 주행하면서 최신 scan 위주로 실시간 지도 작성 |
-| 차동구동 오도메트리, Scan Matching, ICP, SVD, 베이지안 추정, 칼만 필터, 파티클 필터, AMCL | 코드로 구현하지 않음 | `odom → base_footprint`(오도메트리)와 `map → odom`(스캔 매칭 보정)을 해석하는 데 사용 |
+| Static / Dynamic TF | `tf_static.py`, `tf_dynamic.py` | 고정된 센서는 한 번만, 움직이는 몸체는 주기적으로 프레임 관계를 발행 |
+| Buffer / Listener, 좌표 변환의 방향 | `tf_listener.py`, `tf_listener_copy.py`, `lidar_mapper.py` | 받은 TF로 점을 다른 프레임 기준으로 바꿈. 몸체 원점이 라이다 기준 (−0.2, −0.3, −1.0)이 되는 이유 |
+| PointStamped | 위 세 노드 | 좌표와 기준 프레임을 같이 담아야 변환할 수 있음 |
+| LaserScan → 점 좌표, 유효 범위 처리 | `tf_listener_copy.py`, `lidar_mapper.py` | `angle_min + i * angle_increment`로 각도를 구하고, 범위 밖 값은 제외 |
+| 고정 프레임에 관측 누적, RViz Fixed Frame | `lidar_mapper.py`, RViz | 점을 `odom`에 모으고, 보는 기준만 바꿔 결과 확인 |
+| SLAM, map / odom, Online Async SLAM | SLAM Toolbox, `view_frames` | `map → odom`이 drift를 보정하는 구조 확인 |
+| 오도메트리, ICP, SVD, 칼만 필터, 파티클 필터, AMCL | 코드로 구현하지 않음 | TF 트리의 `odom → base_footprint`, `map → odom`을 해석하는 데 사용 |
 
 ### TF 실습에서 정리한 것
 
@@ -351,10 +344,6 @@ ros2 run tf2_ros tf2_echo odom base_scan
 - 몸체 기준 센서가 t = (0.2, 0.3, 1.0), 회전 없음 → 센서 기준 몸체 원점은 **−t = (−0.2, −0.3, −1.0)**
 - 점을 옮긴 게 아니라 같은 점을 보는 **기준**을 바꾼 것
 - 회전이 있으면 부호만 바꾸면 안 됨
-
-```text
-p_child = Rᵀ (p_parent − t)
-```
 
 #### PointStamped
 
