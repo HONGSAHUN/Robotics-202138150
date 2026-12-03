@@ -16,17 +16,20 @@ Gazebo에서 TurtleBot3(burger) 시뮬레이션을 띄우고, RViz에 RobotModel
 261128/
 ├── README.md
 ├── pictures/
-│   ├── blocked.png               # 코너에 막힌 상황 (Gazebo + RViz)
-│   ├── simple_yaw_oa_01.png      # simple_yaw_oa 주행 화면
+│   ├── blocked.png                   # 코너에 막힌 상황 (Gazebo + RViz)
+│   ├── simple_yaw_oa_01.png          # simple_yaw_oa 주행 화면
 │   ├── simple_yaw_oa_02.png
-│   └── simple_yaw_oa_back.png    # simple_yaw_oa_back 실행 화면
-└── 3_lidar/                      # ament_python 패키지
+│   ├── simple_yaw_oa_back.png        # simple_yaw_oa_back 실행 화면
+│   ├── simple_oa_mac.png             # UTM 재실행 화면 (12/3)
+│   ├── simple_yaw_oa_mac.png
+│   └── simple_yaw_oa_back_mac.png
+└── 3_lidar/                          # ament_python 패키지
     ├── 3_lidar/
-    │   ├── simple_oa.py          # 기본 장애물 회피
-    │   ├── simple_yaw_oa.py      # MOVE / TURN 상태머신 (30° 회전)
-    │   └── simple_yaw_oa_back.py # MOVE / TURN / BACK (갇힘 탈출)
+    │   ├── simple_oa.py              # 기본 장애물 회피
+    │   ├── simple_yaw_oa.py          # MOVE / TURN 상태머신 (30° 회전)
+    │   └── simple_yaw_oa_back.py     # MOVE / TURN / BACK (갇힘 탈출)
     ├── package.xml
-    └── setup.py 외 기본 파일        # setup.cfg, resource/, test/
+    └── setup.py 외 기본 파일            # setup.cfg, resource/, test/
 ```
 
 ## 실습 환경 및 의존성
@@ -198,6 +201,12 @@ RViz의 Fixed Frame은 아직 `map` 프레임이 없어서 `base_footprint`로 �
 
 #### simple_oa
 
+<p>
+  <img src="./pictures/simple_oa_mac.png" alt="simple_oa UTM 재실행" width="80%">
+</p>
+
+> 맥북 UTM 재실행(12/3) 화면입니다. 로봇이 L자로 꺾인 벽 앞에 멈춰 있어, 코너에서 빠져나오지 못하는 상황을 보여줍니다.
+
 - 관찰한 동작: 넓은 곳에서는 잘 달리고, 장애물에 접근했을 때 정지 후 방향 전환도 잘 하는 모습을 보여줍니다.
 - 문제 장면: 코너에 다다르면 좌우로 아주 조금씩만 움직이며, 코너를 벗어나지 못하고 계속 갇혀 있는 모습을 보입니다.
 - 원인: 상태 없이 매 스캔마다 새로 판단해서, 코너에서는 조금 돌 때마다 넓은 쪽이 바뀌어 좌우로 번갈아 돌게 되기 때문으로 생각됩니다.
@@ -216,6 +225,12 @@ RViz의 Fixed Frame은 아직 `map` 프레임이 없어서 `base_footprint`로 �
 
 > 약 7초 뒤(ROS Time 4561.76 → 4568.55) 로봇이 다른 위치로 이동한 화면입니다. 장애물이 없는 개활지를 전진하고 있는 모습을 보여줍니다.
 
+<p>
+  <img src="./pictures/simple_yaw_oa_mac.png" alt="simple_yaw_oa UTM 재실행" width="80%">
+</p>
+
+> 맥북 UTM 재실행(12/3) 화면입니다. 스캔이 로봇 앞에서 V자로 꺾여 있어, 코너에서 30° 회전을 반복하는 상황입니다.
+
 - 관찰한 동작: simple_oa와 비슷하게 넓은 곳에서는 잘 달리고, 장애물에 접근했을 때 정지 후 방향 전환도 잘 합니다.
 - 문제 장면: 코너에서 30° 회전이 계속 반복되는 모습을 보여줍니다.
 - 원인: 30°만으로는 코너 벽이 전방 ±30° 구간에서 벗어나지 않고, 회전할 때마다 좌우를 새로 비교해 넓은 쪽이 바뀌면 왼쪽과 오른쪽을 번갈아 돌게 되기 때문입니다.
@@ -227,6 +242,12 @@ RViz의 Fixed Frame은 아직 `map` 프레임이 없어서 `base_footprint`로 �
 </p>
 
 > 11/29 `turtlebot3_dqn_stage2` 월드(사각형 벽, 원기둥 4개)에서 `simple_yaw_oa_back`을 실행한 직후 화면입니다.
+
+<p>
+  <img src="./pictures/simple_yaw_oa_back_mac.png" alt="simple_yaw_oa_back UTM 재실행" width="80%">
+</p>
+
+> 맥북 UTM 재실행(12/3) 화면입니다.
 
 - 관찰한 동작: 코너에서 30° 회전을 몇 번 반복한 뒤 갇힘으로 판단해 BACK으로 넘어갔고, 조금 후진한 다음 넓은 쪽으로 90° 회전해서 코너를 빠져나왔습니다.
 - 탈출 결과: 2분 동안 코너에 5번 들어가서 5번 모두 탈출 성공했습니다.
