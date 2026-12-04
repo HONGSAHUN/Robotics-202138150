@@ -13,6 +13,10 @@
 ```text
 261129/
 ├── README.md
+├── notes/                      # 손필기 노트
+│   ├── 26-3-2-1.JPG
+│   ├── 26-3-2-2.JPG
+│   └── 26-3-2-3.JPG
 ├── SLAM.png                    # SLAM Toolbox로 만든 지도
 ├── lidar_mapping.png           # lidar_mapper 누적 결과
 ├── view_frames Result.pdf      # TF 트리 (SLAM 실행 중)
@@ -311,6 +315,14 @@ ros2 run tf2_ros tf2_echo odom base_scan
 ```
 
 터미널에서 발행과 실제 데이터를 먼저 확인하고, 그다음 RViz의 토픽 선택, Fixed Frame, TF 연결을 확인합니다.
+
+## 필기 정리 노트
+
+<p>
+  <img src="./notes/26-3-2-1.JPG" alt="필기 1" width="32%">
+  <img src="./notes/26-3-2-2.JPG" alt="필기 2" width="32%">
+  <img src="./notes/26-3-2-3.JPG" alt="필기 3" width="32%">
+</p>
 
 ## 배운 이론 정리
 
