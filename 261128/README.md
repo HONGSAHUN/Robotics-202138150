@@ -15,6 +15,10 @@ Gazebo에서 TurtleBot3(burger) 시뮬레이션을 띄우고, RViz에 RobotModel
 ```text
 261128/
 ├── README.md
+├── notes/                            # 손필기 노트
+│   ├── 26-3-1-1.JPG
+│   ├── 26-3-1-2.JPG
+│   └── 26-3-1-3.JPG
 ├── pictures/
 │   ├── blocked.png                   # 코너에 막힌 상황 (Gazebo + RViz)
 │   ├── simple_yaw_oa_01.png          # simple_yaw_oa 주행 화면
@@ -329,6 +333,14 @@ ros2 topic echo /cmd_vel   # 선속도, 각속도가 의도대로 바뀌는지
 ros2 topic echo /odom      # 위치와 자세가 들어오는지
 ros2 topic info /cmd_vel -v
 ```
+
+## 필기 정리 노트
+
+<p>
+  <img src="./notes/26-3-1-1.JPG" alt="필기 1" width="32%">
+  <img src="./notes/26-3-1-2.JPG" alt="필기 2" width="32%">
+  <img src="./notes/26-3-1-3.JPG" alt="필기 3" width="32%">
+</p>
 
 ## 배운 이론 정리
 
