@@ -11,6 +11,7 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', ['launch/sensor_fusion_slam.launch.py']),
+        ('share/' + package_name + '/config', ['config/ekf.yaml'])
     ],
     install_requires=['setuptools'],
     zip_safe=True,
