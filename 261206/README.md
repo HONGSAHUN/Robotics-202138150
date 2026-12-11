@@ -15,9 +15,9 @@
 │   ├── nav2_bringup.png                      # 저장한 지도로 nav2_bringup 실행 명령
 │   ├── nav2_bringup_02.png                   # nav2_bringup의 launch, params를 10_costmap으로 복사
 │   ├── lifecycle_active.png                  # Nav2 서버 4개 lifecycle 상태
-│   └── costmap_mac.png                       # 맥북 UTM 재실행: Global, Local Costmap (12/7)
+│   └── costmap_mac.png                       # 맥북 UTM 재실행: Global, Local Costmap
 ├── videos/
-│   └── nav2_costmap_mac.mp4                  # 맥북 UTM 재실행: Goal까지 주행 (12/7)
+│   └── nav2_costmap_mac.mp4                  # 맥북 UTM 재실행: Goal까지 주행
 ├── 9_navigation/                             # ament_python 패키지
 │   ├── config/turtlebot3_burger_bridge.yaml  # /cmd_vel 타입 TwistStamped → Twist
 │   ├── launch/
@@ -65,7 +65,9 @@
   <img src="./pictures/nav2_bringup_02.png" alt="nav2_bringup 파일 복사" width="80%">
 </p>
 
-`nav_bringup_costmap.launch.py`는 원본 `bringup_launch.py`에서 3곳을 바꿨습니다.
+- `nav2_bringup`의 원본 launch 파일과 파라미터 파일을 `10_costmap`의 `launch/`, `config/`로 복사하는 명령으로, 이 launch 파일을 바탕으로 `nav_bringup_costmap.launch.py`를 만들었습니다.
+
+- `nav_bringup_costmap.launch.py`는 원본 `bringup_launch.py`에서 3곳을 바꿨습니다.
 
 ```python
 bringup_dir2 = get_package_share_directory('10_costmap')     # 추가
@@ -116,6 +118,8 @@ controller_server (MPPI) → /cmd_vel_nav → velocity_smoother → /cmd_vel_smo
 <p>
   <img src="./pictures/nav2_bringup.png" alt="nav2_bringup 실행 명령" width="90%">
 </p>
+
+- SLAM으로 저장한 `world_map.yaml`을 지도로 넘겨 Nav2 전체(map_server, AMCL, planner, controller 등)를 실행하는 명령입니다.
 
 ### /cmd_vel 타입 불일치
 
