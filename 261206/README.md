@@ -160,7 +160,7 @@ d ≤ inflation_radius  → 252 × exp(−cost_scaling_factor × (d − robot_ra
 
 **Goal까지 주행** (`videos/nav2_costmap_mac.mp4`, 24초)
 
-[videos/nav2_costmap_mac.mp4](./videos/nav2_costmap_mac.mp4)
+https://github.com/user-attachments/assets/86d3be26-8262-4393-8740-50070befffd1
 
 - **색 읽는 법** (Color Scheme `costmap`): 하늘색은 253(INSCRIBED), 진한 보라색은 254(LETHAL), 분홍에서 옅어지는 부분은 팽창 구역, 아래 지도가 보이는 회색 칸은 비용 0입니다.
 - **하늘색 띠가 두꺼움**: 벽과 원기둥마다 하늘색 띠가 넓고 회색 영역은 방 가운데에만 남아, global `robot_radius: 0.5`의 결과로 보입니다. 분홍색 팽창 구역이 얇은 것도 팽창 구간이 0.2 m뿐이기 때문입니다.
