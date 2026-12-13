@@ -35,7 +35,6 @@ Robotics-202138150/Project02/
 │   ├── config/nav2_params.yaml                   # 제출용 Nav2 파라미터
 │   ├── launch/nav_bringup_bt.launch.py
 │   └── package.xml, setup.py, setup.cfg, 11_bt/, resource/
-├── map/                                          # custom_world.yaml, .pgm (강사님 레포 GachonUniv-Robotics에서 복사)
 ├── logs/                                         # 테스트별 Nav2 로그 (원본, 1차, 최종 트리)
 ├── pictures/, videos/                            # 스크린샷, 테스트와 시연 영상
 └── README.md
@@ -46,7 +45,7 @@ Robotics-202138150/Project02/
 ### 실행 환경
 - Ubuntu 24.04 (ARM64, MacBook UTM 가상머신) + ROS 2 Jazzy, Gazebo Sim 8 (Harmonic), Nav2 (AMCL, NavFn, MPPI), Groot2 v1.9.0 (Linux aarch64 AppImage, 교육장 PC는 수업가이드 E의 x86_64 버전)
 - 필요한 패키지 : [`261205/6_gazebo`](../261205/6_gazebo)(custom_world 월드), [`261206/9_navigation`](../261206/9_navigation)(Gazebo 실행과 로봇 스폰, `turtlebot3_gazebo` 필요), `11_bt`
-- 지도 : [`map/`](./map)의 `custom_world.yaml`, `.pgm`을 `~/robot_navigation/colcon_ws/map/`에 복사합니다.
+- 지도 : 강사님 레포 `GachonUniv-Robotics`의 `custom_world.yaml`, `.pgm`을 `~/robot_navigation/colcon_ws/map/`에 둡니다.
 
 ### 빌드와 실행
 
@@ -208,7 +207,7 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 원본의 Recovery가 Localization 실패를 잘 고치지 못한 이유를 확인하고, 수정할 트리에 넣을 노드와 값을 정하기 위해 Recovery 동작만 따로 실행해 봤습니다. 모두 제출용 `nav2_params.yaml`(global `robot_radius` 0.22)로 진행했습니다.
 
 ### 6.1 Spin 소요 시간
-`total_elapsed_time` 기준 1.57rad 1.76~1.89초, 3.14rad 3.31~3.38초, 6.28rad 6.44~6.53초로, 약 1rad/s로 회전합니다.
+`total_elapsed_time` 기준 1.57rad 1.76\~1.89초, 3.14rad 3.31\~3.38초, 6.28rad 6.44\~6.53초로, 약 1rad/s로 회전합니다.
 
 ### 6.2 테스트 1 : Spin만으로 위치 추정이 고쳐지는가
 순서 : 로봇 되돌리기 → 정확한 초기 위치 → **방향만 틀린 초기 위치** → Spin 한 번 → `/amcl_pose` 확인. 실제 위치 (-2.0, -0.5)에서 제자리 회전했다고 보고, Spin 3.14 후 180°, 6.28 후 0°로 비교했습니다.
@@ -241,7 +240,7 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 
 | 시도 | 틀린 초기 위치 | 결과 | 실행된 복구 | 최종 | 로그 |
 |---|---|---|---|---|---|
-| 3a | (-2.3, -0.5), 0° | 실패 없음 | 없음 | `Goal succeeded` | `logs/test3a.txt` |
+| 3a | (-2.3, -0.5), 0° | 실패 없음 | 없음 | `Goal succeeded` | `pictures/test3_a_wall_side_goal_succeeded.png` (아래 참고) |
 | 3b | (-2.0, -0.5), 180° | 처음부터 경로 계획 실패 | 비우기 → Spin → Wait → BackUp → 비우기 → Spin | `Goal failed`, 208, 약 19.4초 | `logs/test3b.txt` |
 | 3c | (-2.0, 0.5), 0° | 처음부터 경로 계획 실패 | 비우기 → Spin → Wait → BackUp → 비우기 → Spin | `Goal failed`, 208, 약 19.3초 | `logs/test3c.txt` |
 
@@ -381,7 +380,7 @@ https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
 
 ### 9.5 설계 절충 : 위치 오류에서 시간이 더 걸리는 이유
 
-최종 트리는 위치 오류(A1, A2)에서 원본보다 2배 넘게 걸립니다 (약 43~54초). 최종 트리에서는 ①~③(약 15초)을 거친 뒤 ④에서 해결되었기 때문입니다. 위치 오류와 장애물이 모두 같은 경로 계획 실패(208)로 나타나 BT가 원인을 구분할 수 없으므로, 아래 이유로 이 순서를 택했습니다. 원인을 구분하는 Condition 노드가 있으면 위치 오류에서 바로 ④를 실행할 수 있습니다 (10장 개선 방향).
+최종 트리는 위치 오류(A1, A2)에서 원본보다 2배 넘게 걸립니다 (약 43\~54초). 최종 트리에서는 ①\~③(약 15초)을 거친 뒤 ④에서 해결되었기 때문입니다. 위치 오류와 장애물이 모두 같은 경로 계획 실패(208)로 나타나 BT가 원인을 구분할 수 없으므로, 아래 이유로 이 순서를 택했습니다. 원인을 구분하는 Condition 노드가 있으면 위치 오류에서 바로 ④를 실행할 수 있습니다 (10장 개선 방향).
 
 1. **빠른 실패보다 느린 성공** : 원본 트리는 위치 오류에서 약 19초 만에 `Goal failed`로 끝났습니다. 시간이 더 걸려도 목표에 도착하는 쪽이 낫다고 판단했습니다.
 2. **장애물 상황을 빠르게 처리** : 사람이나 물건이 길을 막는 상황이 위치를 크게 잃는 상황보다 흔하다고 봤습니다. Nav2 개발진이 대학 건물에서 로봇 두 대로 22.8시간 주행한 실험에서도, 복구가 일어난 주된 경우는 붐비는 공간과 긴 복도에서 위치 신뢰도가 떨어진 경우였고, 후자는 Spin으로 회복되었습니다 ([Marathon 2 논문](https://arxiv.org/abs/2003.00368)). 그래서 위치를 건드리지 않는 가벼운 복구(①~③)를 앞에, 위치를 지도 전체로 흩는 ④를 마지막에 두었고, 그 결과 B2는 원본과 같은 수준(약 28초)으로 복구했습니다.
@@ -414,7 +413,8 @@ https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
 - **E1 (먼 곳)** : 틀린 위치에서 찍힌 벽 스캔이 가짜 장애물이 되어(6.4의 3b와 같은 현상, 추정) 처음부터 경로 계획이 실패해 복구가 시작됐습니다. ①→②→③→④를 거친 뒤 추정 위치가 (-1.52, -0.33)으로 실제 위치에 약 0.5m까지 다가갔고, 한 라운드(①)를 더 돈 뒤 도착했습니다.
 - **E2 (좁은 구석)** : ② Spin은 `Collision Ahead` 없이 약 14초 뒤 `spin failed`로 끝났고(3.14 회전은 원래 약 3.3초, `time_allowance` 10초), ③ BackUp은 시작하자마자 `Collision Ahead`로 실패했습니다. 이후 경로가 잠깐 나와 FollowPath가 돌았지만 `Failed to make progress`가 반복됐습니다. 움직임이 시작될 때마다 `[collision_monitor]: Robot to approach for 1.2 seconds away from collision`이 찍혔습니다. collision_monitor는 모든 속도 명령이 마지막에 거치는 안전장치로, 이번 설정(`FootprintApproach`)은 로봇 발자국(반지름 0.22m) 기준으로 1.2초 안에 부딪히지 않을 속도까지만 허용합니다.
 - **해석 (추론)** : 벽에서 약 0.20m라 이미 발자국 안에 벽이 들어온 상태였습니다. 그래서 어떤 움직임도 곧 충돌로 판단되어 속도가 0이 되었고, 회전을 못 하니 AMCL도 갱신되지 않았습니다. 모든 복구 동작이 "움직여야" 효과가 있으므로, BT로는 빠져나올 수 없는 교착 상태입니다. 이 테스트에서 ④의 Reinit 시간 초과 문제를 발견해 고쳤습니다 (8.2).
-- **D1, D2 (좁은 틈)** : 상자(1m)의 X만 바꿔 상자 모서리와 `box_obstacle` 사이 틈을 조절했습니다. 경로 계획은 장애물에서 `robot_radius`(0.22m) 안쪽 칸을 지나가지 못하므로, 지도로 계산했을 때 틈이 약 0.44~0.48m보다 넓어야 통과할 것으로 예상했고, 예상대로 0.50m(D2)는 복구 없이 통과했고, 0.40m(D1)는 경로가 나오지 않아 8회 재시도 후 실패했습니다. D1에서도 B1처럼 ④가 맞던 위치 추정을 흩어, 끝날 때 추정 위치가 벽 반대편(y 0.2~0.35)에 가 있었습니다. 실제 Burger의 폭은 약 0.2m라 물리적으로는 0.40m 틈도 지나갈 수 있습니다. 통과 여부를 정하는 것은 BT가 아니라 costmap의 `robot_radius`입니다.
+- **D1, D2 (좁은 틈)** : 상자(1m)의 X만 바꿔 상자 모서리와 `box_obstacle` 사이 틈을 조절했습니다. 경로 계획은 장애물에서 `robot_radius`(0.22m) 안쪽 칸을 지나가지 못하므로, 지도로 계산했을 때 틈이 약 0.44\~0.48m보다 넓어야 통과할 것으로 예상했고, 예상대로 0.50m(D2)는 복구 없이 통과했고, 0.40m(D1)는 경로가 나오지 않아 8회 재시도 후 실패했습니다. D1에서도 B1처럼 ④가 맞던 위치 추정을 흩어, 끝날 때 추정 위치가 벽 반대편(y 0.2\~0.35)에 가 있었습니다. 실제 Burger의 폭은 약 0.2m라 물리적으로는 0.40m 틈도 지나갈 수 있습니다. 통과 여부를 정하는 것은 BT가 아니라 costmap의 `robot_radius`입니다.
+
 
 ## 10. 한계
 - **실패로 드러나지 않는 위치 오류** : Recovery는 실패가 나야 실행됩니다. 위치 추정이 틀려도 경로 계획과 주행이 성공하면(4.3의 (3)) 복구가 실행되지 않습니다.
