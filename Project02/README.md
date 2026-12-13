@@ -1,5 +1,4 @@
 
-https://github.com/user-attachments/assets/52898e7b-eed8-4330-a77b-3bbb5e56aec1
 # Project02 - Behavior Tree 기반 자율주행 실패 복구
 
 로봇 자율주행 : 고수준 판단 및 저수준 제어 - Project #2
@@ -400,19 +399,16 @@ https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
 | D2 : 틈 약 0.50m | 스폰 | 정확 | X -0.62, Y -0.96 | `Goal succeeded`, 복구 없이 약 24.0초에 통과 | `logs/gap_D2.txt` |
 
 
-https://github.com/user-attachments/assets/655159f8-8e0f-4fb5-8089-64a06477cb89
-
-
-
-https://github.com/user-attachments/assets/26c79bb0-438b-4efc-a826-2e016b247e11
-
-
-
-https://github.com/user-attachments/assets/4c292f47-a776-4aea-92ba-7f6faad08296
-
-
-
-https://github.com/user-attachments/assets/29f73001-d4d9-4f27-ab81-98d5a9c3c332
+<table>
+  <tr>
+    <td><video src="https://github.com/user-attachments/assets/655159f8-8e0f-4fb5-8089-64a06477cb89" controls width="100%"></video></td>
+    <td><video src="https://github.com/user-attachments/assets/29f73001-d4d9-4f27-ab81-98d5a9c3c332" controls width="100%"></video></td>
+  </tr>
+  <tr>
+    <td><video src="https://github.com/user-attachments/assets/26c79bb0-438b-4efc-a826-2e016b247e11" controls width="100%"></video></td>
+    <td><video src="https://github.com/user-attachments/assets/4c292f47-a776-4aea-92ba-7f6faad08296" controls width="100%"></video></td>
+  </tr>
+</table>
 
 
 - **E1 (먼 곳)** : 틀린 위치에서 찍힌 벽 스캔이 가짜 장애물이 되어(6.4의 3b와 같은 현상, 추정) 처음부터 경로 계획이 실패해 복구가 시작됐습니다. ①→②→③→④를 거친 뒤 추정 위치가 (-1.52, -0.33)으로 실제 위치에 약 0.5m까지 다가갔고, 한 라운드(①)를 더 돈 뒤 도착했습니다.
