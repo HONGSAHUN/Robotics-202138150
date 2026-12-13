@@ -8,6 +8,8 @@ Gazebo 시뮬레이션에서 완성한 자율주행 파이프라인(SLAM, AMCL, 
 >
 > 발표 자료 : [`docs/final.pdf`](docs/final.pdf)
 
+https://github.com/user-attachments/assets/187070fd-7049-4914-b700-9a6fe7ce5ff7
+
 <br>
 
 ---
@@ -186,6 +188,8 @@ ESP32에 연결한 2D LiDAR 거리만으로 FORWARD / TURN / BACKUP 상태 머�
 
 **시연 영상** : [`docs/videos/project1.mp4`](docs/videos/project1.mp4)
 
+https://github.com/user-attachments/assets/9c4a5cd1-a8a1-4474-91c9-380d6af1afcc
+
 <br>
 
 ---
@@ -215,6 +219,8 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 | B2 복구 중 장애물 삭제 | 성공 28.1초 | 성공 27.8초 |
 
 **시연 영상** : [`docs/videos/project2.mp4`](docs/videos/project2.mp4) (A1 → A2 → B2 순서, 무음)
+
+https://github.com/user-attachments/assets/78bff944-55d4-4fc8-a41c-a74f1b2c1041
 
 <br>
 
@@ -376,6 +382,8 @@ colcon_ws/src/final_project/
 
 **시연 영상** : [`docs/videos/obstacle_avoider_mapping.mp4`](docs/videos/obstacle_avoider_mapping.mp4)
 
+https://github.com/user-attachments/assets/ed51ba7a-be23-46f0-81d4-94e610c2b18a
+
 ### 8.2 `narrow_world` 동서남북 자율주행
 
 과제에는 어느 축이 북인지 정해져 있지 않아, 이 프로젝트에서는 **로봇이 처음 바라보는 정면(+x)을 북**으로 정하고 반시계로 서(+y), 남(−x), 동(−y)으로 이름 붙였습니다. 지리적 방향이 아니라 편의상 붙인 이름입니다. (ROS REP 103의 지도 좌표 관례는 +x 동, +y 북이라 그와는 90° 다릅니다.)
@@ -419,6 +427,10 @@ colcon_ws/src/final_project/
 - 같은 costmap(E4 값)에서 동쪽 지그재그를 비교하면 `PathAlignCritic` 8.0은 17.1초, 14.0(E5)은 23.2초였습니다. 둘 다 경로 계획 실패와 복구 동작은 0회였습니다.
 - 다만 목표점을 손으로 찍어 거리가 달랐습니다(약 5.0 m, 6.1 m). 직선거리로 나눈 평균 속도는 8.0이 약 0.30 m/s, 14.0이 약 0.26 m/s로, 8.0 쪽이 약 15% 빨랐습니다. 한 번씩 잰 값이라 경향으로만 봅니다.
 - 14.0에서는 장애물을 모르는 global 경로에 강하게 묶여, 원기둥이 보일 때마다 경로를 따라가려는 힘과 피하려는 힘이 맞서 감속이 잦아지는 것으로 보입니다. 8.0으로 낮추면 회피와 목표 방향 critic의 비중이 커져 지그재그를 더 매끄럽게 지났습니다. 최종값은 8.0으로 정했습니다.
+
+**시연 영상** : [`docs/videos/costmap_and_mppi.mp4`](docs/videos/costmap_and_mppi.mp4) (최종 값, 동서남북 순회, 5초로 빨리감기, 무음)
+
+https://github.com/user-attachments/assets/1902cfd5-9737-489f-8670-3ceea0e552a7
 
 ### 8.3 로봇 하드웨어 자율주행
 
