@@ -398,18 +398,18 @@ https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
 | D1 : 틈 약 0.40m | 스폰 | 정확 | X -0.72, Y -0.96 | `Goal failed`, 8회 재시도, 약 84.7초 | `logs/gap_D1.txt` |
 | D2 : 틈 약 0.50m | 스폰 | 정확 | X -0.62, Y -0.96 | `Goal succeeded`, 복구 없이 약 24.0초에 통과 | `logs/gap_D2.txt` |
 
-
 <table>
+  <tr><th>E1 : 먼 곳, 넓은 공간 (성공)</th><th>E2 : 좁은 구석 (복구 반복)</th></tr>
   <tr>
     <td><video src="https://github.com/user-attachments/assets/655159f8-8e0f-4fb5-8089-64a06477cb89" controls width="100%"></video></td>
     <td><video src="https://github.com/user-attachments/assets/29f73001-d4d9-4f27-ab81-98d5a9c3c332" controls width="100%"></video></td>
   </tr>
+  <tr><th>D1 : 틈 0.40 m (실패)</th><th>D2 : 틈 0.50 m (성공)</th></tr>
   <tr>
     <td><video src="https://github.com/user-attachments/assets/26c79bb0-438b-4efc-a826-2e016b247e11" controls width="100%"></video></td>
     <td><video src="https://github.com/user-attachments/assets/4c292f47-a776-4aea-92ba-7f6faad08296" controls width="100%"></video></td>
   </tr>
 </table>
-
 
 - **E1 (먼 곳)** : 틀린 위치에서 찍힌 벽 스캔이 가짜 장애물이 되어(6.4의 3b와 같은 현상, 추정) 처음부터 경로 계획이 실패해 복구가 시작됐습니다. ①→②→③→④를 거친 뒤 추정 위치가 (-1.52, -0.33)으로 실제 위치에 약 0.5m까지 다가갔고, 한 라운드(①)를 더 돈 뒤 도착했습니다.
 - **E2 (좁은 구석)** : ② Spin은 `Collision Ahead` 없이 약 14초 뒤 `spin failed`로 끝났고(3.14 회전은 원래 약 3.3초, `time_allowance` 10초), ③ BackUp은 시작하자마자 `Collision Ahead`로 실패했습니다. 이후 경로가 잠깐 나와 FollowPath가 돌았지만 `Failed to make progress`가 반복됐습니다. 움직임이 시작될 때마다 `[collision_monitor]: Robot to approach for 1.2 seconds away from collision`이 찍혔습니다. collision_monitor는 모든 속도 명령이 마지막에 거치는 안전장치로, 이번 설정(`FootprintApproach`)은 로봇 발자국(반지름 0.22m) 기준으로 1.2초 안에 부딪히지 않을 속도까지만 허용합니다.
