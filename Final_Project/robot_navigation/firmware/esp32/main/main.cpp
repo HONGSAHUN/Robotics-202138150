@@ -1,4 +1,4 @@
-// 최종 프로젝트 펌웨어: PCB 로봇 (ESP32 + micro-ROS, WiFi UDP)
+// 최종 프로젝트 펌웨어: PCB 로봇 (ESP32 + micro-ROS, WiFi UDP 또는 USB 시리얼)
 //
 //   /cmd_vel 구독 → vL, vR → 좌우 모터 PWM   [1단계] motor_teleop 샘플 + 수업 차동 구동 식
 //   /scan    발행 ← LiDAR 한 바퀴 (360개)     [2단계] lidar_check 샘플 기반
@@ -55,14 +55,14 @@ namespace
 
 // =====================================================================
 // 실제 로봇에서 확인하고 고칠 값 (수업가이드 69, 70번 테스트 결과로 정함)
-// 12/13 확인 결과는 각 항목에 적었다 (README 7.2, 8.3.1)
+// 실제 로봇에서 확인한 결과는 각 항목에 적었다
 // =====================================================================
 
 // 수업 실습 환경의 Domain ID. PC의 echo $ROS_DOMAIN_ID 값과 같아야 한다
 constexpr size_t ROS_DOMAIN_ID = 9;
 
 // 엔코더 방향: 로봇을 손으로 앞으로 밀었을 때 count가 줄어드는 바퀴는 -1로 바꾼다
-// 12/13 확인함 : 앞으로 밀면 /odom의 x가 늘어나 모두 1 그대로 둔다
+// 확인함 : 앞으로 밀면 /odom의 x가 늘어나 모두 1 그대로 둔다
 constexpr int ENC_SIGN_FL = 1;
 constexpr int ENC_SIGN_RL = 1;
 constexpr int ENC_SIGN_FR = 1;
@@ -70,7 +70,7 @@ constexpr int ENC_SIGN_RR = 1;
 
 // LiDAR 방향: lidar_check 샘플 기준 원시 각도로 정면 = 180도, 왼쪽 = 90도, 오른쪽 = 270도
 // (각도가 시계 방향으로 커짐). RViz에서 스캔이 실제 벽과 다르게 보이면 여기를 확인한다
-// 12/13 확인함 : 로봇 주변 물체 위치가 RViz와 일치해 180 그대로 둔다
+// 확인함 : 로봇 주변 물체 위치가 RViz와 일치해 180 그대로 둔다
 constexpr int LIDAR_FRONT_RAW_DEG = 180;
 constexpr bool LIDAR_CLOCKWISE = true;
 
@@ -173,7 +173,7 @@ constexpr int MOTOR_MAX_PWM = 180;
 
 // 바퀴가 돌기 시작하는 최소 PWM. 이보다 작으면 마찰 때문에 안 돌 수 있다
 // 확인하지 못함 : 느린 회전 명령에서 바퀴가 안 돌면 올린다 (0이면 보정 없음)
-// 12/13 teleop 기본 회전(1.0 rad/s, 계산상 PWM 약 43)에서 제자리 회전이 안 됐다 (README 8.3.1의 ⑤)
+// teleop 기본 회전(1.0 rad/s, 계산상 PWM 약 43)에서 제자리 회전이 안 됐다.
 constexpr int MOTOR_MIN_PWM = 0;
 
 // 명령이 1초 끊기면 자동 정지 (통신이 끊겨도 로봇이 계속 달리지 않게)
@@ -783,8 +783,7 @@ void micro_ros_task(void *argument) {
             ROSIDL_GET_MSG_TYPE_SUPPORT(nav_msgs, msg, Odometry),
             "odom"));
 
-    // /cmd_vel 구독 (Twist). teleop이 Twist로 보내는 것은 12/13 ros2 topic info /cmd_vel로 확인함
-    // Nav2가 보내는 타입은 아직 확인하지 못함 (README 10장)
+    // /cmd_vel 구독 (Twist). teleop이 Twist로 보내는 것은 ros2 topic info /cmd_vel로 확인함
     RCRETRY(
         rclc_subscription_init_default(
             &cmd_vel_subscriber, &node,
