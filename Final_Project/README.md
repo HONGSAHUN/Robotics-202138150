@@ -4,7 +4,7 @@
 
 Gazebo 시뮬레이션에서 완성한 자율주행 파이프라인(SLAM, AMCL, Nav2, Behavior Tree)을 직접 조립한 PCB 로봇에 옮깁니다. 시뮬레이션에서는 Gazebo가 대신 만들어 주던 `/scan`, `/odom`, TF를 실제 로봇에서는 ESP32(MCU)와 PC가 나눠서 만듭니다.
 
-> 최종 시연 영상 : [`docs/videos/presentation_videos/06_final_project.mp4`](docs/videos/presentation_videos/06_final_project.mp4) (실제 로봇 Goal Pose 주행, 무음)
+> 최종 시연 영상 : [`docs/videos/final_project.mp4`](docs/videos/final_project.mp4) (실제 로봇 Goal Pose 주행, 무음)
 >
 > 발표 자료 : [`docs/final.pdf`](docs/final.pdf)
 
@@ -73,7 +73,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 ### 1.5 실제 로봇 맵핑
 
-12/13 실제 로봇에서 사용한 순서입니다. 2 ~ 4번 터미널은 먼저 `source ~/robot_navigation/colcon_ws/install/setup.bash`를 합니다. `idfsh`를 실행한 터미널에서는 ROS 명령을 쓰지 않습니다.
+실제 로봇에서 사용한 순서입니다. 2 ~ 4번 터미널은 먼저 `source ~/robot_navigation/colcon_ws/install/setup.bash`를 합니다. `idfsh`를 실행한 터미널에서는 ROS 명령을 쓰지 않습니다.
 
 ```bash
 # 터미널 1 : micro-ROS Agent (USB 시리얼) 실행 후 ESP32 리셋
@@ -184,7 +184,7 @@ ESP32에 연결한 2D LiDAR 거리만으로 FORWARD / TURN / BACKUP 상태 머�
   <img src="docs/images/project1.png" width="520">
 </p>
 
-**시연 영상** : `docs/videos/project1.mp4`
+**시연 영상** : [`docs/videos/project1.mp4`](docs/videos/project1.mp4)
 
 <br>
 
@@ -214,7 +214,7 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 | A2 방향 180° 오차 | 실패 | 성공 53.5초 |
 | B2 복구 중 장애물 삭제 | 성공 28.1초 | 성공 27.8초 |
 
-**시연 영상** : `docs/videos/project2.mp4` (A1 → A2 → B2 순서, 무음)
+**시연 영상** : [`docs/videos/project2.mp4`](docs/videos/project2.mp4) (A1 → A2 → B2 순서, 무음)
 
 <br>
 
@@ -252,8 +252,7 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 Final_Project/
 ├── docs/
 │   ├── images/              # project1.png (알고리즘), project2.png (BT), FSM_image.jpg, custom_map.png, narrow_map.png, final_map.png
-│   ├── videos/              # project1, obstacle_avoider_mapping, costmap_and_mppi, project2
-│   │   ├── presentation_videos/  # 발표 순서대로 정리한 시연 영상 (06이 최종 실제 로봇 주행)
+│   ├── videos/              # project1, obstacle_avoider_mapping, costmap_and_mppi, project2, final_project, hw_serial_teleop_rviz
 │   │   └── narrow_tuning/   # narrow_world 튜닝 실험 E0 ~ E5
 │   └── final.pdf            # 발표 자료
 ├── robot_navigation/
@@ -335,7 +334,7 @@ colcon_ws/src/final_project/
 - **모터** : 수업의 차동 구동 식 vL = v − ωL/2, vR = v + ωL/2로 좌우 바퀴 선속도를 구하고, 한쪽이 최대 속도(`MAX_WHEEL_SPEED`)를 넘으면 회전 반경이 유지되게 좌우를 같은 비율로 줄입니다. 바퀴 속도는 PWM과 같은 값이 아니므로 최대 속도 대비 비율로 PWM(최대 180)을 정합니다. 명령이 1초 끊기면 정지합니다.
 - **시간 동기화** : Agent와 시간을 맞춰(`rmw_uros_sync_session`) `/scan`, `/odom`의 stamp를 PC 시간과 같게 합니다.
 
-**실제 로봇에서 확인한 값 (12/13)**
+**실제 로봇에서 확인한 값**
 - 확인함 : 엔코더 부호(앞으로 밀면 `/odom`의 x 증가, `ENC_SIGN_*` 모두 1 그대로), LiDAR 정면 방향(360° 물체 위치가 RViz와 일치, `LIDAR_FRONT_RAW_DEG` 180 그대로), `/cmd_vel` 타입(teleop과 MCU 모두 `geometry_msgs/Twist`, 둘 다 RELIABLE)
 
 - 확인하지 못함 (다음 과제) : 엔코더 1회전 count(약 8332인지), 바퀴 간격 L 보정(제자리 회전 시 지도에서 벽이 겹치는지), `MAX_WHEEL_SPEED`(최대 PWM일 때 실제 속도), `MOTOR_MIN_PWM`(바퀴가 돌기 시작하는 PWM, 8.3.1의 제자리 회전 문제)
@@ -375,7 +374,7 @@ colcon_ws/src/final_project/
   <img src="docs/images/custom_map.png" width="45%">
 </p>
 
-**시연 영상** : `docs/videos/obstacle_avoider_mapping.mp4`
+**시연 영상** : [`docs/videos/obstacle_avoider_mapping.mp4`](docs/videos/obstacle_avoider_mapping.mp4)
 
 ### 8.2 `narrow_world` 동서남북 자율주행
 
@@ -409,36 +408,36 @@ colcon_ws/src/final_project/
 | 최종 | E4 값 | 남 19.3초, 남 → 동 32.5초, 동 → 서 36.3초, 서 → 북 33.1초. 경로 계획 실패와 복구 동작 0회 | **네 방 모두 성공** |
 
 **Costmap 튜닝**
-- **`robot_radius` (local, global 둘 다)** : 상자 사이 틈은 0.31 m라 가운데에서 상자까지 0.155 m입니다 (월드 파일에서 계산). 0.11이면 계산상 0.045 m 여유가 있지만, costmap 칸이 0.05 m라 상자가 칸에 걸치는 위치나 LiDAR 점의 번짐으로 장애물이 한 칸만 넓게 잡혀도 틈 가운데가 "들어갈 수 없는 칸"이 됩니다(추론). 실제로 E1, E2는 상자 바로 앞에서 경로 계획이 계속 실패했습니다. burger 좌우 폭의 절반(약 0.089 m, TurtleBot3 사양)에 맞춘 0.09로 여유를 0.065 m(한 칸 이상)로 늘리자 E4부터 통과했습니다.
+- **`robot_radius` (local, global 둘 다)** : 상자 사이 틈은 0.31 m라 가운데에서 상자까지 0.155 m입니다 (월드 파일에서 계산). 0.11이면 계산상 0.045 m 여유가 있지만, costmap 칸이 0.05 m라 상자가 칸에 걸치는 위치나 LiDAR 점의 번짐으로 장애물이 한 칸만 넓게 잡혀도 틈 가운데가 "들어갈 수 없는 칸"이 되는 것으로 보입니다. 실제로 E1, E2는 상자 바로 앞에서 경로 계획이 계속 실패했습니다. burger 좌우 폭의 절반(약 0.089 m, TurtleBot3 사양)에 맞춘 0.09로 여유를 0.065 m(한 칸 이상)로 늘리자 E4부터 통과했습니다.
 - **global은 넓고 완만하게** (`inflation_radius` 0.70, `cost_scaling_factor` 3.0) : global costmap은 경로를 "고르는" 용도라, 벽에서 멀수록 비용이 천천히 줄어들게 두어 경로가 넓은 통로의 가운데로 지나가게 했습니다.
 - **local은 좁고 가파르게** (`inflation_radius` 0.30, `cost_scaling_factor` 8.0) : local costmap은 MPPI가 실제로 지나갈 궤적을 평가하는 용도라, 장애물 바로 옆만 비싸고 조금만 떨어지면 싸지도록 해서 좁은 틈에서도 통과 가능한 궤적이 남게 했습니다.
-- E2(local만 변경)만으로는 북쪽이 뚫리지 않았습니다. 막힌 곳이 global 경로 계획 단계였기 때문으로 보입니다(추론). 그래서 두 costmap 모두의 `robot_radius`를 줄인 E4가 결정적이었습니다.
+- E2(local만 변경)만으로는 북쪽이 뚫리지 않았습니다. 막힌 곳이 global 경로 계획 단계였기 때문으로 보입니다. 그래서 두 costmap 모두의 `robot_radius`를 줄인 E4가 결정적이었습니다.
 
 **MPPI 튜닝**
 - 정적 지도에는 원기둥과 상자가 없어서, global 경로가 처음에는 장애물을 관통하게 그려집니다. 이때 경로를 따라가려는 힘(`PathAlignCritic`)과 장애물을 피하려는 힘(`CostCritic` 3.81)의 비율이 회피 동작을 좌우합니다.
 - `PathAlignCritic` 14.0일 때 PathAlign 대비 Cost 비율은 약 3.7배, 8.0일 때 약 2.1배입니다. 낮추면 경로에 덜 묶이고 장애물 회피와 목표 방향(`GoalCritic`, `PreferForwardCritic`)의 비중이 상대적으로 커집니다.
 - 같은 costmap(E4 값)에서 동쪽 지그재그를 비교하면 `PathAlignCritic` 8.0은 17.1초, 14.0(E5)은 23.2초였습니다. 둘 다 경로 계획 실패와 복구 동작은 0회였습니다.
 - 다만 목표점을 손으로 찍어 거리가 달랐습니다(약 5.0 m, 6.1 m). 직선거리로 나눈 평균 속도는 8.0이 약 0.30 m/s, 14.0이 약 0.26 m/s로, 8.0 쪽이 약 15% 빨랐습니다. 한 번씩 잰 값이라 경향으로만 봅니다.
-- 해석(추론) : 14.0에서는 장애물을 모르는 global 경로에 강하게 묶여, 원기둥이 보일 때마다 경로를 따라가려는 힘과 피하려는 힘이 맞서 감속이 잦아집니다. 8.0으로 낮추면 회피와 목표 방향 critic의 비중이 커져 지그재그를 더 매끄럽게 지납니다. 최종값은 8.0으로 정했습니다.
+- 14.0에서는 장애물을 모르는 global 경로에 강하게 묶여, 원기둥이 보일 때마다 경로를 따라가려는 힘과 피하려는 힘이 맞서 감속이 잦아지는 것으로 보입니다. 8.0으로 낮추면 회피와 목표 방향 critic의 비중이 커져 지그재그를 더 매끄럽게 지났습니다. 최종값은 8.0으로 정했습니다.
 
 ### 8.3 로봇 하드웨어 자율주행
 
-#### 8.3.1 실제 로봇 연결과 점검 과정 (12/13)
+#### 8.3.1 실제 로봇 연결과 점검 과정
 
 맵핑 전에 통신, 센서 방향, TF를 순서대로 확인했습니다. 시간 순서대로 겪은 문제와 확인한 내용입니다.
 
 | 단계 | 현상 | 확인한 것 | 조치 |
 |---|---|---|---|
-| ① publisher 생성 | 시리얼 로그에 `rclc_publisher_init_default(... LaserScan, "scan")` 재시도가 10/10까지 실패하고 `RCRETRY failed`로 멈춤 | 노드 생성은 성공. 그런데 `ros2 topic info /scan -v`에는 같은 ESP32의 `/scan` 발행자가 2개 보임(GID 끝 `01.03`, `02.03`) | LiDAR 전원을 켜지 않은 상태였고, 켠 뒤에는 데이터가 들어옴. 전원과 생성 실패가 어떻게 이어지는지는 확인하지 못함 |
-| ② WiFi 주기 | `/scan` 평균 0.2 ~ 0.7 Hz, 간격 최대 57초. `/odom`도 평균 0.14 Hz, 간격 최대 58초 | `ping` 20회 손실 0%, 지연 평균 91 ms, 최대 284 ms (아이폰 핫스팟). 시리얼 로그에 task watchdog 경고, backtrace가 `publish_scan_if_ready` → `rcl_publish` → `uxr_prepare_output_stream_fragmented` → `uxr_run_session_until_confirm_delivery` | USB 시리얼(460800)로 바꿈 (1.4) |
+| ① publisher 생성 | `/scan` publisher 생성이 재시도 끝에 실패하고 멈춤 | 노드 생성은 성공, `ros2 topic info /scan -v`에 같은 ESP32의 `/scan` 발행자가 2개 보임 | LiDAR 전원을 켜지 않은 상태였고, 켠 뒤에는 데이터가 들어옴. 정확한 원인은 확인하지 못함 |
+| ② WiFi 주기 | `/scan` 평균 0.2 ~ 0.7 Hz, 간격 최대 57초. `/odom`도 평균 0.14 Hz, 간격 최대 58초 | `ping` 손실은 없지만 지연이 평균 91 ms, 최대 284 ms (핫스팟). 시리얼 로그에 `/scan` 발행 중 task watchdog 경고 | USB 시리얼(460800)로 바꿈 (1.4) |
 | ③ 시리얼 주기 | 정상 | `/scan` 약 6.0 Hz(간격 0.15 ~ 0.20초), `/odom` 약 20.0 Hz(최대 간격 0.091초) | - |
 | ④ `/cmd_vel` | teleop 키로 움직이지 않음 | WASD를 눌렀음. `teleop_twist_keyboard`는 `i`, `j`, `k`, `l` 키를 씀. 타입은 양쪽 `geometry_msgs/Twist` | 키를 바꾸자 `i`(앞), `,`(뒤)는 동작 |
 | ⑤ 제자리 회전 | `j`, `l`(제자리 회전)에서 바퀴가 돌지 않음 | 계산 : teleop 기본 회전 1.0 rad/s면 바퀴 속도 1.0 × 0.145 / 2 ≈ 0.073 m/s, PWM ≈ 0.073 / 0.30 × 180 ≈ 43. 직진 `i`(0.5 m/s)는 최대 속도로 잘려 PWM 180 | `MOTOR_MIN_PWM`이 0이라 데드존 보정이 없음. 낮은 PWM에서 모터가 못 도는 것으로 추정(미확인). 바퀴가 돌기 시작하는 PWM을 재서 `MOTOR_MIN_PWM`에 반영하는 것은 다음 과제 |
 | ⑥ 방향 | 정상 | 앞으로 밀면 `/odom` x 증가, LiDAR 360° 물체 위치가 RViz와 일치 | - |
 | ⑦ TF | `tf2_echo odom base_footprint`에 값이 안 나옴, RViz에 `Frame [map] does not exist` | `odom → base_footprint`는 MCU가 아니라 PC의 `odom_dynamic_tf`가 만듦. `map`은 SLAM이나 AMCL이 켜져야 생김 | `pcb_robot_state_publisher.launch.py`, `odom_dynamic_tf`를 켜고 Fixed Frame을 `odom`으로 확인 |
-| ⑧ SLAM 시작 | 지도가 로봇 주변만 조금 그려짐 | slam_toolbox 로그에 `Registering sensor: [Custom Described Lidar]`(스캔 수신), 시작할 때 `Message Filter dropping message ... queue is full` 1회, 최대 거리 설정(20 m)이 LiDAR(12 m)보다 크다는 경고 | 로봇이 움직여야 새 스캔이 지도에 들어가므로 천천히 주행하며 맵핑 |
+| ⑧ SLAM 시작 | 지도가 로봇 주변만 조금 그려짐 | slam_toolbox가 스캔은 받고 있었음 (시작할 때 `Message Filter dropping message` 1회) | 로봇이 움직여야 새 스캔이 지도에 들어가므로 천천히 주행하며 맵핑 |
 
-- **②의 해석(추론)** : `LaserScan`(약 1.5 KB)은 조각으로 나뉘어 RELIABLE로 가므로, `rcl_publish`가 모든 조각의 수신 확인을 받을 때까지 기다립니다. 핫스팟 지연이 크면 이 대기가 몇 초씩 길어지고, 같은 `micro_ros_task`에서 보내는 `/odom`까지 함께 멈춥니다. `/scan`과 `/odom`이 같은 시간대에 함께 끊긴 것(최대 간격 57초, 58초)과 watchdog backtrace가 이 해석과 맞습니다.
+- **②의 원인** : `LaserScan`(약 1.5 KB)은 여러 조각으로 나뉘어 RELIABLE로 가므로, 발행할 때 모든 조각의 수신 확인을 기다립니다. 핫스팟 지연이 크면 이 대기가 길어지고, 같은 `micro_ros_task`에서 보내는 `/odom`까지 함께 멈춘 것으로 보입니다. `/scan`과 `/odom`이 같은 시간대에 함께 끊긴 것도 이와 맞습니다.
 - **시리얼 방식의 한계** : 로봇이 USB 케이블로 노트북에 묶여 이동 범위가 케이블 길이로 제한됩니다.
 
 #### 8.3.2 맵핑과 자율주행 결과
@@ -477,12 +476,13 @@ colcon_ws/src/final_project/
 
 | 발표 항목 | 영상 | 상태 |
 |---|---|---|
-| 1. 프로젝트 #1 | `docs/videos/project1.mp4` | 완료 |
-| 2. custom_world 맵핑 | `docs/videos/obstacle_avoider_mapping.mp4` | 완료 (7초로 빨리감기, 무음) |
-| 3. narrow_world 동서남북 주행 | `docs/videos/costmap_and_mppi.mp4` | 완료 (최종 값, 5초로 빨리감기, 무음) |
-| 3. 튜닝 과정 (E0 ~ E5) | `docs/videos/narrow_tuning/narrow_E*.mp4` | 완료 (실험별 5초, 무음, E4 동쪽 재측정 포함) |
-| 4. Behavior Tree | `docs/videos/project2.mp4` | 완료 (A1, A2, B2, 무음) |
-| 5. 로봇 하드웨어 자율주행 | `docs/videos/presentation_videos/06_final_project.mp4` | 완료 (짧은 범위 Goal Pose 주행, 무음) |
+| 1. 프로젝트 #1 | [`project1.mp4`](docs/videos/project1.mp4) | 완료 |
+| 2. custom_world 맵핑 | [`obstacle_avoider_mapping.mp4`](docs/videos/obstacle_avoider_mapping.mp4) | 완료 (7초로 빨리감기, 무음) |
+| 3. narrow_world 동서남북 주행 | [`costmap_and_mppi.mp4`](docs/videos/costmap_and_mppi.mp4) | 완료 (최종 값, 5초로 빨리감기, 무음) |
+| 3. 튜닝 과정 (E0 ~ E5) | [`narrow_tuning/`](docs/videos/narrow_tuning) | 완료 (실험별 5초, 무음, E4 동쪽 재측정 포함) |
+| 4. Behavior Tree | [`project2.mp4`](docs/videos/project2.mp4) | 완료 (A1, A2, B2, 무음) |
+| 5. 로봇 하드웨어 점검 | [`hw_serial_teleop_rviz.mp4`](docs/videos/hw_serial_teleop_rviz.mp4) | 완료 (USB 시리얼, teleop, RViz, 무음) |
+| 5. 로봇 하드웨어 자율주행 | [`final_project.mp4`](docs/videos/final_project.mp4) | 완료 (짧은 범위 Goal Pose 주행, 무음) |
 
 <br>
 
