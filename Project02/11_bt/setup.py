@@ -18,8 +18,8 @@ setup(
     zip_safe=True,
     maintainer='sahun',
     maintainer_email='hoonie8530@gachon.ac.kr',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Nav2 Behavior Tree recovery customization (Project02)',
+    license='Apache-2.0',
     extras_require={
         'test': [
             'pytest',
