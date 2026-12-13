@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# ESP-IDF 전용 셸 (수업가이드 44). ROS2 환경 변수와 섞이지 않도록 빈 환경에서 ESP-IDF만 활성화한다.
+# 수업가이드에서는 find로 찾은 경로를 직접 적었지만, 다른 장비에서도 쓰도록 실행할 때 찾게 했다.
+IDF_ACTIVATE="$(find "$HOME/.espressif" -type f -name 'activate_idf_v5.5.5.sh' 2>/dev/null | head -n 1)"
+
+if [ -z "$IDF_ACTIVATE" ]; then
+    echo "activate_idf_v5.5.5.sh not found under ~/.espressif (ESP-IDF 설치 확인)" >&2
+    exit 1
+fi
+
+env -i \
+HOME="$HOME" \
+USER="$USER" \
+TERM="$TERM" \
+DISPLAY="${DISPLAY:-}" \
+XAUTHORITY="${XAUTHORITY:-}" \
+IDF_ACTIVATE="$IDF_ACTIVATE" \
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+bash --noprofile --norc -c '
+    source "$IDF_ACTIVATE"
+    export PATH="$IDF_PATH/tools:$PATH"
+    export PATH="$HOME/.local/bin:$PATH"
+    exec bash --noprofile --norc
+'

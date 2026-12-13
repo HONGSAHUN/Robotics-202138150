@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4"
+      main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode name="NavigateRecovery"
+                  number_of_retries="8">
+      <PipelineSequence name="NavigateWithReplanning">
+        <ControllerSelector topic_name="controller_selector"
+                            default_controller="FollowPath"
+                            selected_controller="{selected_controller}"/>
+        <PlannerSelector topic_name="planner_selector"
+                         default_planner="GridBased"
+                         selected_planner="{selected_planner}"/>
+        <RateController hz="1.0">
+          <RecoveryNode name="ComputePathToPose"
+                        number_of_retries="1">
+            <ComputePathToPose goal="{goal}"
+                               planner_id="{selected_planner}"
+                               path="{path}"
+                               error_code_id="{compute_path_error_code}"/>
+            <Sequence>
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+              <ClearEntireCostmap name="ClearGlobalCostmap-Context"
+                                  service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode name="FollowPath"
+                      number_of_retries="1">
+          <FollowPath path="{path}"
+                      controller_id="{selected_controller}"
+                      error_code_id="{follow_path_error_code}"/>
+          <Sequence>
+            <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Context"
+                                service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </PipelineSequence>
+      <Sequence>
+        <Fallback>
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+        </Fallback>
+        <ReactiveFallback name="RecoveryFallback">
+          <GoalUpdated/>
+          <RoundRobin name="RecoveryActions">
+            <Sequence name="WaitForObstacle">
+              <ClearEntireCostmap name="ClearLocal-BeforeWait" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearEntireCostmap name="ClearGlobal-BeforeWait" service_name="global_costmap/clear_entirely_global_costmap"/>
+              <Wait wait_duration="5.0"/>
+            </Sequence>
+            <Sequence name="LocalizationFix">
+              <ClearEntireCostmap name="ClearLocal-BeforeSpin" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ForceSuccess>
+                <Spin spin_dist="3.14" time_allowance="10.0" is_recovery="true" error_code_id="{spin_error_code}"/>
+              </ForceSuccess>
+              <ClearEntireCostmap name="ClearGlobal-AfterSpin" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+            <Sequence name="MakeSpace">
+              <ForceSuccess>
+                <BackUp backup_dist="0.30" backup_speed="0.15" error_code_id="{backup_code_id}"/>
+              </ForceSuccess>
+              <ClearEntireCostmap name="ClearLocal-AfterBackUp" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearEntireCostmap name="ClearGlobal-AfterBackUp" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+            <Sequence name="GlobalRelocalization">
+              <ForceSuccess><ReinitializeGlobalLocalization service_name="reinitialize_global_localization" server_timeout="1000"/></ForceSuccess>
+              <ClearEntireCostmap name="ClearLocal-AfterReinit" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ForceSuccess>
+                <Spin spin_dist="6.28" time_allowance="10.0" is_recovery="true" error_code_id="{spin_error_code}"/>
+              </ForceSuccess>
+              <ForceSuccess>
+                <Spin spin_dist="6.28" time_allowance="10.0" is_recovery="true" error_code_id="{spin_error_code}"/>
+              </ForceSuccess>
+              <ClearEntireCostmap name="ClearLocal-AfterRelocalize" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearEntireCostmap name="ClearGlobal-AfterRelocalize" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+          </RoundRobin>
+        </ReactiveFallback>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="ClearEntireCostmap">
+      <input_port name="service_name"
+                  type="string">Costmap service name responsible for clearing the costmap.</input_port>
+      <input_port name="server_timeout"
+                  type="chrono::milliseconds">Service server timeout (ms). If not provided, uses the BT Navigator's `default_server_timeout` parameter value (20 ms by default).</input_port>
+    </Action>
+    <Action ID="ComputePathToPose">
+      <input_port name="start"
+                  type="geometry_msgs::msg::PoseStamped">Start pose. Optional. Used as the planner start pose instead of the current robot pose, if `use_start` is not false (i.e. not provided or set to true). Takes in a blackboard variable, e.g. "{start}".</input_port>
+      <input_port name="use_start"
+                  type="bool">Optional. For using or not using (i.e. ignoring) the provided start pose `start`. Takes in a blackboard variable, e.g. "{use_start}".</input_port>
+      <input_port name="goal"
+                  type="geometry_msgs::msg::PoseStamped">Goal pose. Takes in a blackboard variable, e.g. "{goal}".</input_port>
+      <input_port name="planner_id"
+                  default="&quot;&quot;"
+                  type="string">Mapped name to the planner plugin type to use, e.g. GridBased.</input_port>
+      <input_port name="server_name"
+                  type="string">Action server name. If not specified, `compute_path_to_pose` is used.</input_port>
+      <input_port name="server_timeout"
+                  type="chrono::milliseconds">Action server timeout (ms). If not provided, uses the BT Navigator's `default_server_timeout` parameter value (20 ms by default).</input_port>
+      <output_port name="path"
+                   type="nav_msgs::msg::Path">Path created by action server. Takes in a blackboard variable, e.g. "{path}".</output_port>
+      <output_port name="error_code_id"
+                   type="uint16">Compute path to pose error code. See `ComputePathToPose` action message for the enumerated set of error codes.</output_port>
+    </Action>
+    <Action ID="ControllerSelector">
+      <input_port name="topic_name"
+                  default="&quot;controller_selector&quot;"
+                  type="string">The name of the topic used to received select command messages. This is used to support multiple ControllerSelector nodes.</input_port>
+      <input_port name="default_controller"
+                  type="string">The default value for the selected Controller if no message is received from the input topic.</input_port>
+      <output_port name="selected_controller"
+                   type="string">The output selected Controller id. This selected_controller string is usually passed to the FollowPath behavior via the controller_id input port.</output_port>
+    </Action>
+    <Action ID="FollowPath">
+      <input_port name="path"
+                  type="nav_msgs::msg::Path">Takes in a blackboard variable containing the path to follow, eg. "{path}".</input_port>
+      <input_port name="controller_id"
+                  type="string">Mapped name of the controller plugin type to use, e.g. FollowPath.</input_port>
+      <input_port name="goal_checker_id"
+                  type="string">Mapped name of the goal checker plugin type to use, e.g. SimpleGoalChecker.</input_port>
+      <input_port name="progress_checker_id"
+                  type="string">Mapped name of the progress checker plugin type to use, e.g. SimpleProgressChecker.</input_port>
+      <input_port name="server_name"
+                  type="string">Action server name. If not specified, `follow_path` is used.</input_port>
+      <input_port name="server_timeout"
+                  type="chrono::milliseconds">Action server timeout (ms). If not provided, uses the BT Navigator's `default_server_timeout` parameter value (20 ms by default).</input_port>
+      <output_port name="error_code_id"
+                   type="uint16">Follow path error code. See `FollowPath` action for the enumerated set of error code definitions.</output_port>
+    </Action>
+    <Condition ID="GoalUpdated">
+      <input_port name="goal"
+                  type="geometry_msgs::msg::PoseStamped">Destination to check. Takes in a blackboard variable, "{goal}" if not specified.</input_port>
+      <input_port name="goals"
+                  type="vector&lt;geometry_msgs::msg::PoseStamped&gt;">Vector of goals to check. Takes in a blackboard variable, "{goals}" if not specified.</input_port>
+    </Condition>
+    <Control ID="PipelineSequence"/>
+    <Action ID="PlannerSelector">
+      <input_port name="topic_name"
+                  default="&quot;planner_selector&quot;"
+                  type="string">The name of the topic used to received select command messages. This is used to support multiple PlannerSelector nodes.</input_port>
+      <input_port name="default_planner"
+                  type="string">The default value for the selected planner if no message is received from the input topic.</input_port>
+      <output_port name="selected_planner"
+                   type="string">The output selected planner id. This selected_planner string is usually passed to the ComputePathToPose behavior via the planner_id input port.</output_port>
+    </Action>
+    <Decorator ID="RateController">
+      <input_port name="hz"
+                  default="10.0"
+                  type="double">Rate to throttle an action or a group of actions.</input_port>
+    </Decorator>
+    <Control ID="RecoveryNode">
+      <input_port name="number_of_retries"
+                  default="1"
+                  type="int">Number of retries.</input_port>
+    </Control>
+    <Control ID="RoundRobin"/>
+    <Action ID="Spin">
+      <input_port name="spin_dist"
+                  default="1.57"
+                  type="double">Spin distance (radians).</input_port>
+      <input_port name="time_allowance"
+                  default="10.0"
+                  type="double">Time to invoke behavior for, if exceeds considers it a stuck condition or failure case (seconds).</input_port>
+      <input_port name="is_recovery"
+                  default="true"
+                  type="bool">True if the action is being used as a recovery.</input_port>
+      <input_port name="server_name"
+                  type="string">Action server name. If not specified, `spin` is used.</input_port>
+      <input_port name="server_timeout"
+                  type="chrono::milliseconds">Action server timeout (ms). If not provided, uses the BT Navigator's `default_server_timeout` parameter value (20 ms by default).</input_port>
+      <output_port name="error_code_id"
+                   type="uint16">Spin error code. See `Spin` action message for the enumerated set of error codes.</output_port>
+    </Action>
+    <Condition ID="WouldAControllerRecoveryHelp">
+      <input_port name="error_code"
+                  type="uint16">The active error code to compare against. This should match the controller server error code.</input_port>
+      <input_port name="error_codes_to_check"
+                  type="vector&lt;int&gt;">The set of controller server error codes you wish to compare against the active error code.</input_port>
+    </Condition>
+    <Condition ID="WouldAPlannerRecoveryHelp">
+      <input_port name="error_code"
+                  type="uint16">The active error code to compare against. This should match the planner server error code.</input_port>
+      <input_port name="error_codes_to_check"
+                  type="vector&lt;int&gt;">The set of planner server error codes you wish to compare against the active error code.</input_port>
+    </Condition>
+  </TreeNodesModel>
+
+</root>

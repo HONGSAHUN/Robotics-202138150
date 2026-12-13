@@ -1,0 +1,3 @@
+#!/bin/sh
+# Arduino IDE 실행 명령 (수업가이드 D)
+exec /opt/arduino-ide/arduino-ide.AppImage --no-sandbox "$@"

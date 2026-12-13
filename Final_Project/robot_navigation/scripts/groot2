@@ -1,0 +1,3 @@
+#!/bin/sh
+# Groot2 실행 명령 (수업가이드 E)
+exec /opt/groot2/groot2.AppImage "$@"
