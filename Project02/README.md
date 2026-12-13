@@ -28,15 +28,16 @@ https://github.com/user-attachments/assets/d80ed65a-6aac-4470-b2b9-ba2f29a9087b
 ```text
 Robotics-202138150/Project02/
 ├── 11_bt/
-│   ├── behavior_trees/original/            # /opt에서 복사한 원본 3개
-│   ├── behavior_trees/edit/nav_to.xml      # 수정한 Behavior Tree (최종)
-│   ├── behavior_trees/edit/nav_thru.xml    # 수정하지 않음
+│   ├── behavior_trees/original/                  # /opt에서 복사한 원본 3개
+│   ├── behavior_trees/edit/nav_to.xml            # 수정한 Behavior Tree (최종)
+│   ├── behavior_trees/edit/nav_thru.xml          # 수정하지 않음
 │   ├── behavior_trees/edit/nav2_tree_nodes.xml   # Groot2 노드 목록 (원본과 같음)
-│   ├── config/nav2_params.yaml             # 제출용 Nav2 파라미터
+│   ├── config/nav2_params.yaml                   # 제출용 Nav2 파라미터
 │   ├── launch/nav_bringup_bt.launch.py
 │   └── package.xml, setup.py, setup.cfg, 11_bt/, resource/
-├── logs/                                   # 테스트별 Nav2 로그 (원본, 1차, 최종 트리)
-├── pictures/, videos/                      # 스크린샷, 테스트와 시연 영상
+├── map/                                          # custom_world.yaml, .pgm (강사님 레포 GachonUniv-Robotics에서 복사)
+├── logs/                                         # 테스트별 Nav2 로그 (원본, 1차, 최종 트리)
+├── pictures/, videos/                            # 스크린샷, 테스트와 시연 영상
 └── README.md
 ```
 
@@ -44,8 +45,8 @@ Robotics-202138150/Project02/
 
 ### 실행 환경
 - Ubuntu 24.04 (ARM64, MacBook UTM 가상머신) + ROS 2 Jazzy, Gazebo Sim 8 (Harmonic), Nav2 (AMCL, NavFn, MPPI), Groot2 v1.9.0 (Linux aarch64 AppImage, 교육장 PC는 수업가이드 E의 x86_64 버전)
-- 필요한 패키지 : `6_gazebo`(custom_world), `9_navigation`(Gazebo 실행과 로봇 스폰), `11_bt`
-- 지도 : 강사님 레포 `GachonUniv-Robotics`의 `custom_world.yaml`, `.pgm`을 `~/robot_navigation/colcon_ws/map/`에 둡니다.
+- 필요한 패키지 : [`261205/6_gazebo`](../261205/6_gazebo)(custom_world 월드), [`261206/9_navigation`](../261206/9_navigation)(Gazebo 실행과 로봇 스폰, `turtlebot3_gazebo` 필요), `11_bt`
+- 지도 : [`map/`](./map)의 `custom_world.yaml`, `.pgm`을 `~/robot_navigation/colcon_ws/map/`에 복사합니다.
 
 ### 빌드와 실행
 
@@ -231,9 +232,6 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 
 - Spin 한 바퀴 : 1번은 다른 곳으로 잘못 수렴(`videos/test2_try1_reinit_spin1x_wrong_convergence.mov`), 1번은 Spin이 2.34초 만에 `ABORTED`(`error_code: 703`, `videos/test2_try2_reinit_spin_aborted_703.mov`)
 - Spin 두 바퀴 : 2번 모두 실제 위치 근처로 수렴 (`videos/test2_try3_reinit_spin2x_near_true.mov`, `videos/test2_try4_reinit_spin2x_converged_best.mov`)
-
-> TODO : 영상 넣기, Reinit 후 Spin 두 바퀴로 파티클이 다시 모이는 과정 (`videos/test2_try4_reinit_spin2x_converged_best.mov`)
-
 - 두 바퀴 후 `/amcl_pose`(실제 (-2.0, -0.5), 0° 가정) : A (-1.76, -0.27), 위치 오차 약 0.33m, 방향 오차 약 9°, 방향 표준편차 약 70° / B (-1.69, -0.15), 약 0.47m, 약 12°, 약 86°
 - **결과 분석** : Spin만으로는 100° 넘게 틀렸던 90° 오차가, 파티클을 지도 전체에 다시 뿌린 뒤 두 바퀴 돌자 방향 오차 10° 안팎, 위치 오차 0.3~0.5m까지 줄었습니다. 방향 표준편차가 70~86°로 아직 커서 완전히 수렴한 상태는 아니고, 이후 주행하며 좁혀질 것으로 봅니다. 한 바퀴만 돌았을 때는 잘못 수렴하거나 Spin이 중단되어 불안정했습니다.
 - Spin 중단(703)은 `gz`로 순간이동시킨 이동을 바퀴 오도메트리가 모르기 때문에, local costmap에 남은 장애물이 로봇 주변의 엉뚱한 곳에 남아 충돌로 판단된 것으로 추정합니다. 이후 되돌린 직후 costmap을 비우는 단계를 추가했습니다.
@@ -251,7 +249,7 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 |---|---|
 | ![](pictures/test3_b_180deg_wrongpose_phantom_box.png) | ![](pictures/test3_b_180deg_goal_failed_208.png) |
 
-- **3a** : 0.3m 오차는 초기 파티클 범위(위치 표준편차 0.5m) 안이라 AMCL이 주행하며 스스로 고친 것으로 봅니다.
+- **3a** : 0.3m 오차는 초기 파티클 범위(위치 표준편차 0.5m) 안이라 AMCL이 주행하며 스스로 고친 것으로 봅니다. `logs/test3a.txt`는 이후 같은 파일명으로 다시 실행한 기록(bringup 실패로 중단)에 덮어써져 3a의 결과가 들어 있지 않고, 결과는 실행 당시 화면(`pictures/test3_a_wall_side_before_goal.png`, `pictures/test3_a_wall_side_goal_succeeded.png`)으로 남겼습니다.
 - **3b (180°)** : 추정 위치가 (-1.94, -0.45) → (-1.58, 0.38)로 실제 위치에서 **점점 멀어졌습니다**. 방향이 반대라 실제 벽의 스캔이 거꾸로 찍혀 **로봇을 둘러싼 가짜 장애물**이 생겼고, costmap을 비워도 다음 스캔에서 다시 생겨 경로가 나오지 않았습니다.
 - **3c (1m)** : 추정 위치가 (-1.88, 0.44) → (-1.75, -0.34)로 Spin과 BackUp 때마다 **실제 위치 쪽으로 다가갔지만**, 오차가 약 0.3m까지 줄었을 때 재시도 6회가 끝나 포기했습니다.
 - 두 경우 모두 원본의 Wait(약 5.8초)는 위치 추정 오류에 효과가 없었습니다. 3b, 3c를 수정한 트리의 시나리오 **A2, A1**로 사용했습니다.
@@ -264,9 +262,7 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 | 시도 | 조건 | 최종 | 기록 |
 |---|---|---|---|
 | 4a | 상자를 그대로 둠 | `Goal failed`, 약 27.3초 | `logs/test4a.txt`, `videos/test4a_box_blocked_spin_collision_goal_failed.mov` |
-| 4b | Wait 중에 상자 삭제 | `Goal succeeded`, 약 28.1초 | `videos/test4b_box_removed_during_wait_goal_succeeded.mov` (로그 파일은 이후 실행에 덮어써져 남지 않음, 결과는 테스트 당시 grep 출력으로 기록) |
-
-> TODO : 영상 넣기, 4a 원본 트리가 Spin, BackUp 충돌로 실패하는 장면 (`videos/test4a_box_blocked_spin_collision_goal_failed.mov`)
+| 4b | Wait 중에 상자 삭제 | `Goal succeeded`, 약 28.1초 | `videos/test4b_box_removed_during_wait_goal_succeeded.mov` (`logs/test4b.txt`는 이후 실행에 덮어써져 Nav2 시작 부분만 남음, 결과는 테스트 당시 grep 출력으로 기록) |
 
 - 위치 추정은 맞는데도 **시나리오 A와 똑같이 경로 계획 실패(208)**로 나타났습니다. 에러 종류만으로는 "위치가 틀렸는지, 장애물이 막았는지"를 구분할 수 없습니다.
 - 4a에서 Spin 3번과 BackUp 2번이 모두 `Collision Ahead`로 중단되었고, 중단된 Spin을 거치며 맞던 추정 위치가 (-1.90, -0.42)에서 (-1.80, -0.26)으로 조금씩 밀렸습니다 (8.3과 관련). 4b는 장애물이 사라지는 경우 Wait가 효과가 있다는 것을 보여줍니다.
@@ -353,16 +349,18 @@ https://github.com/user-attachments/assets/48f615c4-55dd-4b1f-8d06-61065454981a
 
 | 시나리오 | 원본 트리 | 1차 트리 | 최종 트리 | 최종 트리에서 해결한 단계 |
 |---|---|---|---|---|
-| A1 : 위치 1m 오차 | 실패, 약 19.3초 | 성공, 약 42.3초 | **성공, 약 43.5초** (`reorder_A1.txt`) | ④ |
-| A2 : 방향 180° 오차 | 실패, 약 19.4초 | 성공, 약 49.0초 | **성공, 약 53.5초** (`reorder_A2.txt`) | ④ |
+| A1 : 위치 1m 오차 | 실패, 약 19.3초 | 성공, 약 18.3초 (`new_3c.txt`) | **성공, 약 43.5초** (`reorder_A1.txt`) | ④ |
+| A2 : 방향 180° 오차 | 실패, 약 19.4초 | 성공, 약 42.7초 (`new_3b.txt`) | **성공, 약 53.5초** (`reorder_A2.txt`) | ④ |
 | B1 : 상자 유지 | 실패, 약 27.3초 | 실패, 약 33.2초 (`new_4a.txt`) | 측정하지 않음 (아래 참고) | 탈출 불가 |
 | B2 : 상자 삭제 | 성공, 약 28.1초 | 성공, 약 42.8초 / 42.9초 | **성공, 약 27.8초** (`reorder_B2.txt`) | ③ 이후, ④ 없이 |
 
 - 원본이 실패한 위치 오류(A1, A2)를 모두 복구했습니다. 장애물이 사라지는 경우(B2)는 순서를 바꾼 뒤 원본과 같은 수준(약 28초)으로 복구했고, 위치 추정도 유지했습니다.
 - B1은 최종 트리로 다시 측정하지 않았습니다. 상자가 그대로라 4단계를 모두 돌고 8회 뒤 실패하는 동작은 같을 것으로 예상합니다.
+- 최종 트리의 A1, A2, B2는 Reinit `server_timeout` 수정(8.2) 전에 측정했습니다. 세 번 모두 Reinit 시간 초과는 없었고 ④의 Spin 두 바퀴가 정상 실행되었습니다. 수정 후에는 A2를 다시 실행해 약 50.2초에 성공하는 것을 확인했습니다 (`logs/timeoutfix_A2.txt`).
 
 ### 9.3 시나리오 A (위치 오류) 분석
-- A1, A2 모두 ①~③으로는 해결되지 않고 ④ 직후 경로 계획이 성공했습니다.
+- 최종 트리에서는 A1, A2 모두 ①~③으로는 해결되지 않고 ④ 직후 경로 계획이 성공했습니다.
+- 1차 트리의 A1(`new_3c.txt`)은 맨 앞의 Spin 3.14 뒤 추정 위치가 (-1.89, 0.44)에서 (-1.85, -0.24)로 실제 위치에 약 0.3m까지 다가가, ④ 없이 약 18.3초에 성공했습니다. 최종 트리(`reorder_A1.txt`)에서는 같은 Spin(②) 뒤 추정 위치가 (-1.69, 0.01)로 실제 위치와 약 0.5m 떨어져 있어 경로 계획이 계속 실패했고, ④까지 갔습니다. 시나리오마다 한 번씩만 측정해서 Spin 결과가 실행마다 얼마나 달라지는지는 확인하지 못했습니다.
 - A2(180°)에서는 ②의 Spin 뒤 추정 위치가 (-1.97, -0.41)에서 (-1.85, 0.80)으로 오히려 1.2m 멀어졌습니다. 6.2, 6.4에서 본 "큰 오차에서 Spin은 악화"와 같은 결과입니다. 이때 틀린 위치에서 경로가 잠깐 나와 FollowPath가 실행되다가 다시 실패해 ④로 넘어간 것으로 보입니다 (로그상 약 9초의 경로 계획 실패 공백).
 - **RViz의 순간이동** : ④의 `ReinitializeGlobalLocalization`이 실행되는 순간으로, 터미널에 `amcl: Initializing with uniform distribution`, `Global initialisation done!`이 찍힙니다. RViz의 로봇은 AMCL 추정 위치에 그려지므로 파티클이 지도 전체로 흩어지면 튀었다가, 두 바퀴 동안 파티클이 모이며 제자리로 돌아옵니다. 같은 시간 Gazebo의 실제 로봇은 제자리에서 회전만 합니다.
 
@@ -383,10 +381,12 @@ https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
 
 ### 9.5 설계 절충 : 위치 오류에서 시간이 더 걸리는 이유
 
-최종 트리는 위치 오류(A1, A2)에서 원본보다 2배 넘게 걸립니다 (약 43~54초). ①~③(약 15초)을 거친 뒤 ④에서 해결되기 때문입니다. 위치 오류와 장애물이 모두 같은 경로 계획 실패(208)로 나타나 BT가 원인을 구분할 수 없으므로, 아래 이유로 이 순서를 택했습니다. 원인을 구분하는 Condition 노드가 있으면 위치 오류에서 바로 ④를 실행할 수 있습니다 (10장 개선 방향).
+최종 트리는 위치 오류(A1, A2)에서 원본보다 2배 넘게 걸립니다 (약 43~54초). 최종 트리에서는 ①~③(약 15초)을 거친 뒤 ④에서 해결되었기 때문입니다. 위치 오류와 장애물이 모두 같은 경로 계획 실패(208)로 나타나 BT가 원인을 구분할 수 없으므로, 아래 이유로 이 순서를 택했습니다. 원인을 구분하는 Condition 노드가 있으면 위치 오류에서 바로 ④를 실행할 수 있습니다 (10장 개선 방향).
 
 1. **빠른 실패보다 느린 성공** : 원본 트리는 위치 오류에서 약 19초 만에 `Goal failed`로 끝났습니다. 시간이 더 걸려도 목표에 도착하는 쪽이 낫다고 판단했습니다.
 2. **장애물 상황을 빠르게 처리** : 사람이나 물건이 길을 막는 상황이 위치를 크게 잃는 상황보다 흔하다고 봤습니다. Nav2 개발진이 대학 건물에서 로봇 두 대로 22.8시간 주행한 실험에서도, 복구가 일어난 주된 경우는 붐비는 공간과 긴 복도에서 위치 신뢰도가 떨어진 경우였고, 후자는 Spin으로 회복되었습니다 ([Marathon 2 논문](https://arxiv.org/abs/2003.00368)). 그래서 위치를 건드리지 않는 가벼운 복구(①~③)를 앞에, 위치를 지도 전체로 흩는 ④를 마지막에 두었고, 그 결과 B2는 원본과 같은 수준(약 28초)으로 복구했습니다.
+
+
 ### 9.6 추가 테스트 : 극단적인 초기 위치와 좁은 틈 (최종 트리)
 
 과제의 예외 상황을 더 넓게 보려고 두 종류를 추가로 시험했습니다. 좌표는 강사님 레포의 `custom_world` 지도에서 장애물까지의 거리를 계산해 정했습니다.
