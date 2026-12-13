@@ -4,7 +4,7 @@
 
 Gazebo 시뮬레이션에서 완성한 자율주행 파이프라인(SLAM, AMCL, Nav2, Behavior Tree)을 직접 조립한 PCB 로봇에 옮깁니다. 시뮬레이션에서는 Gazebo가 대신 만들어 주던 `/scan`, `/odom`, TF를 실제 로봇에서는 ESP32(MCU)와 PC가 나눠서 만듭니다.
 
-> 최종 시연 영상 : [`docs/videos/final_project.mp4`](docs/videos/final_project.mp4) (실제 로봇 Goal Pose 주행, 무음)
+> 최종 시연 영상 : [`docs/videos/final_project.mp4`](docs/videos/final_project.mp4) (공용 로봇으로 팀원이 진행한 Goal Pose 주행, 강사님 허락을 받아 사용, 무음)
 >
 > 발표 자료 : [`docs/final.pdf`](docs/final.pdf)
 
@@ -123,6 +123,8 @@ ros2 launch final_project full_navigation.launch.py
 
 WiFi UDP로 빌드한 경우에는 터미널 1을 `ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888 -v6`로 바꿉니다 (1.4).
 
+본인 환경에서는 1.5 맵핑까지 확인했고, 이 자율주행 단계는 확인하지 못했습니다 (8.3.2).
+
 ### 1.7 시뮬레이션 (발표 항목 2, 3)
 
 ```bash
@@ -238,7 +240,7 @@ https://github.com/user-attachments/assets/78bff944-55d4-4fc8-a41c-a74f1b2c1041
 | 2. 탈출 기재를 포함한 최종 회피 | FSM, 코드 리뷰, `custom_world` 맵핑 영상 | 영상, 지도 완료 (8.1) |
 | 3. `narrow_world` 동서남북 자율주행 | costmap, MPPI 튜닝, 시연 영상 | 완료 (8.2, 9장) |
 | 4. Behavior Tree | 실패 재현, 복구, 스크린샷, 시연 영상 | 완료 (5장) |
-| 5. 로봇 하드웨어 자율주행 | 맵핑, 자율주행, ROS2-MCU 파이프라인, `main.cpp` 리뷰 | 완료, 짧은 범위 (8.3) |
+| 5. 로봇 하드웨어 자율주행 | 맵핑, 자율주행, ROS2-MCU 파이프라인, `main.cpp` 리뷰 | 토픽 수신, 맵핑 완료 (로봇 주변 일부). Goal Pose는 팀원 영상 (8.3) |
 
 ### 6.2 시뮬레이션과 실제 로봇의 역할 분담
 
@@ -304,7 +306,7 @@ colcon_ws/src/final_project/
 | `odom_dynamic_tf.py` | `/odom`을 구독해 같은 위치와 자세를 `odom → base_footprint` TF로 방송합니다. 261129 `tf_dynamic.py`의 Broadcaster 구조에 타이머 대신 `/odom` 콜백을 넣었습니다. |
 | `nav_bringup_final.launch.py` | Project02 `nav_bringup_bt.launch.py`에서 패키지를 `final_project`로, `use_sim_time` 기본값을 `false`로, `map` 기본값을 `final_map.yaml`로 바꿨습니다. |
 | `full_navigation.launch.py` | 위 둘과 `odom_dynamic_tf`, `rviz2 -d final_config.rviz`를 한 번에 실행합니다. |
-| `nav2_params.yaml` | Project02 파라미터에서 BT 경로만 `colcon_ws/behavior_trees/nav_to.xml`로 바꿨습니다. 실제 로봇 Goal Pose 주행도 이 값(TurtleBot3 기준)으로 했고, PCB 로봇 크기와 속도에 맞춘 조정은 다음 과제입니다 (10장). |
+| `nav2_params.yaml` | Project02 파라미터에서 BT 경로만 `colcon_ws/behavior_trees/nav_to.xml`로 바꿨습니다. 값은 TurtleBot3 기준 그대로이고, PCB 로봇 크기와 속도에 맞춘 조정은 다음 과제입니다 (10장). |
 | `narrow_world_sim.launch.py` | 9_navigation의 Gazebo 런치에서 월드만 `narrow_world`로 바꾸고 중앙 (0, 0)에 스폰합니다. |
 
 **`odom_dynamic_tf.py`에서 정한 것**
@@ -465,18 +467,19 @@ https://github.com/user-attachments/assets/1902cfd5-9737-489f-8670-3ceea0e552a7
 | Agent 연결 | 완료 (USB 시리얼) |
 | `/scan`, `/odom` 수신 | 완료 (약 6.0 Hz, 약 20.0 Hz) |
 | TF 트리, teleop 모터 | 완료 (제자리 회전은 8.3.1의 ⑤) |
-| 맵핑, 지도 저장 | 일부만 (로봇 주변) |
-| Goal Pose 자율주행 | 성공, 짧은 범위에서만 |
+| 맵핑, 지도 저장 | 완료, 로봇 주변 일부 (`final_map`) |
+| Goal Pose 자율주행 | 본인 환경에서는 확인하지 못함 (팀원 영상으로 대신) |
 
-- **Goal Pose 주행** : 저장한 지도에서 2D Pose Estimate로 초기 위치를 주고 2D Goal Pose로 목표를 줘서, 로봇이 목표까지 주행하는 것을 확인했습니다 (최종 시연 영상). 다만 지도가 로봇 주변만 그려져 목표도 그 안의 짧은 거리에서만 줄 수 있었습니다.
+- **맵핑** : 본인 코드(펌웨어, `odom_dynamic_tf`, launch)로 `/scan`, `/odom`을 받아 slam_toolbox로 지도를 만들고 `final_map`으로 저장했습니다.
+- **Goal Pose 주행** : 본인 환경에서는 확인하지 못했습니다. 최종 시연 영상은 같은 공용 로봇으로 팀원이 진행한 Goal Pose 주행이며, 강사님께 함께 써도 된다는 허락을 받고 사용했습니다.
 
 #### 8.3.3 한계와 시뮬레이션과 다르게 나온 점
 
 1. **ESP32 무선 연결 불가** : WiFi(UDP)로는 `/scan`, `/odom`이 수십 초씩 끊겨(8.3.1의 ②) micro-ROS로 쓸 수 없었습니다. 그래서 USB 시리얼(유선)로만 연결했습니다.
 2. **유선으로는 맵 작성이 힘듦** : 유선으로 바꾼 뒤 통신 주기는 정상(8.3.1의 ③)이었지만, 로봇이 USB 케이블로 노트북에 묶여 움직일 수 있는 범위가 케이블 길이로 제한됐습니다. 그래서 지도가 로봇 주변 일부만 그려졌습니다.
-3. **그래서 자율주행은 짧은 범위만** : Goal Pose 주행은 성공했지만, 지도가 작아 짧은 거리에서만 시험했습니다.
+3. **자율주행은 본인 환경에서 확인하지 못함** : 맵핑까지는 본인 코드로 했지만, Goal Pose 주행은 확인하지 못했습니다. 최종 시연 영상은 팀원 영상을 사용했습니다 (8.3.2).
 4. **시뮬레이션과 다른 점** : 시뮬레이션은 센서와 통신이 항상 일정했지만, 실제 로봇은 통신 방식(WiFi, 시리얼)에 따라 토픽 주기가 크게 달랐고, 낮은 PWM에서 바퀴가 돌지 않아 제자리 회전이 안 됐습니다(8.3.1의 ⑤). 엔코더 count와 바퀴 간격 보정도 하지 못해 odom 정확도는 확인하지 못했습니다 (7.2).
-5. **다음 과제** : WiFi 연결을 안정시켜(예: `/scan`을 best effort로 보내기) 선 없이 넓게 맵핑하기, `MOTOR_MIN_PWM`과 엔코더 값 보정, `nav2_params.yaml`을 PCB 로봇 크기와 속도에 맞추기
+5. **다음 과제** : 본인 환경에서 Goal Pose 주행 확인하기, WiFi 연결을 안정시켜(예: `/scan`을 best effort로 보내기) 선 없이 넓게 맵핑하기, `MOTOR_MIN_PWM`과 엔코더 값 보정, `nav2_params.yaml`을 PCB 로봇 크기와 속도에 맞추기
 
 <br>
 
@@ -494,7 +497,7 @@ https://github.com/user-attachments/assets/1902cfd5-9737-489f-8670-3ceea0e552a7
 | 3. 튜닝 과정 (E0 ~ E5) | [`narrow_tuning/`](docs/videos/narrow_tuning) | 완료 (실험별 5초, 무음, E4 동쪽 재측정 포함) |
 | 4. Behavior Tree | [`project2.mp4`](docs/videos/project2.mp4) | 완료 (A1, A2, B2, 무음) |
 | 5. 로봇 하드웨어 점검 | [`hw_serial_teleop_rviz.mp4`](docs/videos/hw_serial_teleop_rviz.mp4) | 완료 (USB 시리얼, teleop, RViz, 무음) |
-| 5. 로봇 하드웨어 자율주행 | [`final_project.mp4`](docs/videos/final_project.mp4) | 완료 (짧은 범위 Goal Pose 주행, 무음) |
+| 5. 로봇 하드웨어 자율주행 | [`final_project.mp4`](docs/videos/final_project.mp4) | 팀원 영상 (공용 로봇 Goal Pose 주행, 강사님 허락을 받아 사용, 무음) |
 
 <br>
 
@@ -505,6 +508,6 @@ https://github.com/user-attachments/assets/1902cfd5-9737-489f-8670-3ceea0e552a7
 ## 10. 기타 참고 사항
 
 - `sdkconfig`의 WiFi SSID, 비밀번호, Agent IP는 `YOUR_WIFI_SSID` 같은 값으로 바꿔 올렸습니다. 빌드 전에 `idf.py menuconfig`에서 본인 값으로 넣습니다.
-- `nav2_params.yaml`의 costmap(`robot_radius` 0.22, `inflation_radius` 0.70)과 MPPI(`vx_max` 0.5, `wz_max` 1.9) 값은 시뮬레이션 TurtleBot3 기준입니다. 실제 로봇 Goal Pose 주행도 이 값으로 했고, PCB 로봇 크기와 펌웨어의 최대 속도(0.30 m/s, 1.0 rad/s)에 맞춘 조정은 다음 과제입니다.
-- `/cmd_vel`은 `geometry_msgs/Twist`로 받습니다. teleop에서는 양쪽 모두 `Twist`인 것을 확인했고 (8.3.1의 ④), Nav2로도 Goal Pose 주행이 되었습니다.
+- `nav2_params.yaml`의 costmap(`robot_radius` 0.22, `inflation_radius` 0.70)과 MPPI(`vx_max` 0.5, `wz_max` 1.9) 값은 시뮬레이션 TurtleBot3 기준입니다. PCB 로봇 크기와 펌웨어의 최대 속도(0.30 m/s, 1.0 rad/s)에 맞춘 조정은 다음 과제입니다.
+- `/cmd_vel`은 `geometry_msgs/Twist`로 받습니다. `ros2 topic info /cmd_vel -v`로 발행 쪽과 MCU 구독 쪽 모두 `Twist`인 것을 확인했습니다 (8.3.1의 ④).
 - `3_lidar`는 `/cmd_vel`을 `TwistStamped`로 보내므로, custom_world 맵핑은 Twist bridge로 바꾼 `9_navigation` 런치가 아니라 `6_gazebo` 런치로 실행합니다.
