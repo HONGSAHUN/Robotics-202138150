@@ -20,16 +20,21 @@
 | [261122](./261122) | 11/22 (일) | ROS2 토픽과 서비스 | W/A/S/D 좌표 이동 노드 3개와 launch, 커스텀 msg / srv (`2_srvmsg`) |
 | [261128](./261128) | 11/28 (토) | LiDAR 장애물 회피 | Gazebo, RViz, `3_lidar` 기본 회피 → yaw 상태머신 → 갇힘 복구 |
 | [261129](./261129) | 11/29 (일) | TF와 SLAM | Static / Dynamic TF, LiDAR Mapper, SLAM Toolbox, TF 트리 |
+| [261205](./261205) | 12/5 (토) | SLAM과 센서 퓨전 | SLAM launch 통합, 지도 저장과 AMCL, EKF 센서 퓨전, 커스텀 config |
+| [261206](./261206) | 12/6 (일) | Nav2와 Costmap | Twist 타입 수정 후 목표 주행과 복구 동작, Global / Local Costmap 파라미터 실험 |
+| [261212](./261212) | 12/12 (토) | ESP32 micro-ROS | ESP-IDF와 micro-ROS 설치, UART / WiFi 통신, LiDAR, 엔코더, 모터 샘플 |
 
 ## 프로젝트
 
 | 폴더 | 주제 | 주요 내용 |
 |---|---|---|
 | [Project01](./Project01) | LiDAR 기반 장애물 회피 주행 | ESP32와 2D LiDAR로 FORWARD / TURN / BACKUP 상태머신 주행 |
+| [Project02](./Project02) | Nav2 Behavior Tree 복구 | 위치 오류(A1, A2)와 장애물(B2)에서 복구하도록 nav_to.xml 수정 |
+| [Final_Project](./Final_Project) | PCB 로봇 자율주행 | narrow_world costmap, MPPI 튜닝, micro-ROS 펌웨어, 실제 로봇 맵핑과 Goal Pose 주행 |
 
 ## 공통 개발 환경
 
-- 임베디드 실습 (261114 ~ 261121, Project01): Arduino IDE, Tinkercad, ESP32
+- 임베디드 실습 (261114 ~ 261121, 261212, Project01, Final_Project 펌웨어): Arduino IDE, Tinkercad, ESP32 (ESP-IDF, micro-ROS)
 - ROS2 실습 (261121 ~): Ubuntu 24.04, ROS2 Jazzy, Gazebo (gz sim), RViz2
 - 수업 환경 `ROS_DOMAIN_ID=9`
 
