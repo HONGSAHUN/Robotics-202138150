@@ -1,3 +1,5 @@
+
+https://github.com/user-attachments/assets/52898e7b-eed8-4330-a77b-3bbb5e56aec1
 # Project02 - Behavior Tree 기반 자율주행 실패 복구
 
 로봇 자율주행 : 고수준 판단 및 저수준 제어 - Project #2
@@ -10,15 +12,15 @@ Nav2의 기본 Behavior Tree(`navigate_to_pose_w_replanning_and_recovery.xml`)�
 
 **A1 : 초기 위치 1m 오차 → `Goal succeeded`** (원본 트리는 `Goal failed`)
 
-https://github.com/user-attachments/assets/a6d7517d-5a88-4a8e-b284-8b22a11588be
+https://github.com/user-attachments/assets/b823e5e5-0cea-4063-a300-2f9253af9fd7
 
 **A2 : 초기 방향 180° 오차 → `Goal succeeded`** (원본 트리는 `Goal failed`)
 
-https://github.com/user-attachments/assets/6324a69d-348d-422d-9fe7-4c9bb0b6c827
+https://github.com/user-attachments/assets/0b78d466-a94f-49b0-8502-a5b977d3779a
 
 **B2 : 경로를 막은 상자를 복구 중에 삭제 → `Goal succeeded`** (최종 트리)
 
-https://github.com/user-attachments/assets/75f741b6-9848-4b34-b2c4-be6c528f341e
+https://github.com/user-attachments/assets/d80ed65a-6aac-4470-b2b9-ba2f29a9087b
 
 - 왼쪽 위는 터미널(Nav2 로그), 왼쪽 아래는 Gazebo(실제 로봇), 오른쪽은 RViz(AMCL 추정 위치)입니다. 중간에 RViz의 로봇만 순간이동하는 장면은 ④ 전역 위치 재추정으로 추정 위치가 바뀐 것이고, Gazebo의 실제 로봇은 제자리 회전만 합니다 (9.3).
 
@@ -331,7 +333,11 @@ RecoveryNode (NavigateRecovery, number_of_retries=8)          ← 원본 6
 
 1차 트리는 순서가 **Spin → Wait → BackUp → Reinit**이었습니다. 시나리오 B2(상자를 복구 중에 삭제)를 두 번 테스트했는데, 두 번 모두 상자가 없어진 뒤에도 경로 계획이 계속 실패했고 ④까지 가서야 성공했습니다 (약 42.8초, 42.9초). Spin 전후 추정 위치는 첫 촬영 (-1.93, -0.43) → (-1.73, -0.22), 재촬영(`new_4b.txt`) (-1.94, -0.41) → (-1.72, -0.16)이었습니다.
 
-> TODO : 영상 넣기, 1차 트리 B2 재촬영 (`videos/new_bt_B2_retry_box_removed_during_wait_goal_succeeded.mov`)
+
+
+https://github.com/user-attachments/assets/48f615c4-55dd-4b1f-8d06-61065454981a
+
+
 
 - 실제 로봇은 (-2.0, -0.5)에서 제자리 회전만 했는데, Spin 뒤 추정 위치가 두 번 모두 약 0.3m 밀렸습니다. 재촬영에서는 Wait 도중에 상자를 지웠는데도 Wait 다음 경로 계획이 실패했습니다. 원본 트리의 4a에서도 상자가 있는 상태의 Spin 뒤 추정 위치가 약 0.2m 밀렸습니다 (6.5).
 - **추론** : 지도에 없는 상자가 스캔에 보이는 상태에서 Spin하면 AMCL이 상자를 지도의 벽과 잘못 맞춰 위치가 밀리고, 밀린 위치에서 찍힌 벽 스캔이 좁은 통로를 막아 상자가 사라져도 경로가 나오지 않은 것으로 봅니다. 직접 검증하지는 않았습니다.
@@ -369,7 +375,9 @@ RecoveryNode (NavigateRecovery, number_of_retries=8)          ← 원본 6
 
 **B1 (1차 트리)** : `logs/new_4a.txt`
 
-https://github.com/user-attachments/assets/dd6cc73c-c8fa-4dc5-9d64-b1d640d9a092
+
+https://github.com/user-attachments/assets/58ab8f4e-cc3f-4876-9970-89e81c3026ff
+
 
 - ①②③④①②③④ 8회를 모두 실행한 뒤 `Goal failed`로 끝났습니다. 탈출할 수 없는 상황이므로 예상한 결과이고, 정해진 횟수 뒤에 포기하는 것을 확인했습니다. Spin과 BackUp은 매번 `Collision Ahead`로 실패했지만 바로 다음 노드(costmap 비우기, ④의 두 번째 Spin)가 실행되어, `ForceSuccess`가 의도대로 동작했습니다.
 - **부작용** : 처음에는 위치 추정이 맞았는데(-1.92, -0.43), ④가 파티클을 흩은 뒤 Spin이 충돌 판단으로 0.4~2.6초 만에 멈춰 파티클이 다시 모이지 못했습니다. 그래서 추정 위치가 (-0.08, -0.39), (-1.13, 0.25)처럼 엉뚱한 곳에 간 상태로 끝났습니다. 원본(4a)은 실패 후에도 위치 추정이 맞는 상태로 남습니다.
@@ -391,7 +399,21 @@ https://github.com/user-attachments/assets/dd6cc73c-c8fa-4dc5-9d64-b1d640d9a092
 | D1 : 틈 약 0.40m | 스폰 | 정확 | X -0.72, Y -0.96 | `Goal failed`, 8회 재시도, 약 84.7초 | `logs/gap_D1.txt` |
 | D2 : 틈 약 0.50m | 스폰 | 정확 | X -0.62, Y -0.96 | `Goal succeeded`, 복구 없이 약 24.0초에 통과 | `logs/gap_D2.txt` |
 
-> TODO : 영상 넣기 (`videos/extreme_E1_far_open_goal_succeeded.mov`, `videos/extreme_E2_corner_stuck_no_motion.mov`, `videos/gap_D1_040m_box_x-0p72_goal_failed.mov`, `videos/gap_D2_050m_box_x-0p62_goal_succeeded.mov`)
+
+https://github.com/user-attachments/assets/655159f8-8e0f-4fb5-8089-64a06477cb89
+
+
+
+https://github.com/user-attachments/assets/26c79bb0-438b-4efc-a826-2e016b247e11
+
+
+
+https://github.com/user-attachments/assets/4c292f47-a776-4aea-92ba-7f6faad08296
+
+
+
+https://github.com/user-attachments/assets/29f73001-d4d9-4f27-ab81-98d5a9c3c332
+
 
 - **E1 (먼 곳)** : 틀린 위치에서 찍힌 벽 스캔이 가짜 장애물이 되어(6.4의 3b와 같은 현상, 추정) 처음부터 경로 계획이 실패해 복구가 시작됐습니다. ①→②→③→④를 거친 뒤 추정 위치가 (-1.52, -0.33)으로 실제 위치에 약 0.5m까지 다가갔고, 한 라운드(①)를 더 돈 뒤 도착했습니다.
 - **E2 (좁은 구석)** : ② Spin은 `Collision Ahead` 없이 약 14초 뒤 `spin failed`로 끝났고(3.14 회전은 원래 약 3.3초, `time_allowance` 10초), ③ BackUp은 시작하자마자 `Collision Ahead`로 실패했습니다. 이후 경로가 잠깐 나와 FollowPath가 돌았지만 `Failed to make progress`가 반복됐습니다. 움직임이 시작될 때마다 `[collision_monitor]: Robot to approach for 1.2 seconds away from collision`이 찍혔습니다. collision_monitor는 모든 속도 명령이 마지막에 거치는 안전장치로, 이번 설정(`FootprintApproach`)은 로봇 발자국(반지름 0.22m) 기준으로 1.2초 안에 부딪히지 않을 속도까지만 허용합니다.
