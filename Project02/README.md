@@ -233,7 +233,7 @@ default_nav_through_poses_bt_xml: "$(env HOME)/robot_navigation/colcon_ws/src/11
 - Spin 한 바퀴 : 1번은 다른 곳으로 잘못 수렴(`videos/test2_try1_reinit_spin1x_wrong_convergence.mov`), 1번은 Spin이 2.34초 만에 `ABORTED`(`error_code: 703`, `videos/test2_try2_reinit_spin_aborted_703.mov`)
 - Spin 두 바퀴 : 2번 모두 실제 위치 근처로 수렴 (`videos/test2_try3_reinit_spin2x_near_true.mov`, `videos/test2_try4_reinit_spin2x_converged_best.mov`)
 - 두 바퀴 후 `/amcl_pose`(실제 (-2.0, -0.5), 0° 가정) : A (-1.76, -0.27), 위치 오차 약 0.33m, 방향 오차 약 9°, 방향 표준편차 약 70° / B (-1.69, -0.15), 약 0.47m, 약 12°, 약 86°
-- **결과 분석** : Spin만으로는 100° 넘게 틀렸던 90° 오차가, 파티클을 지도 전체에 다시 뿌린 뒤 두 바퀴 돌자 방향 오차 10° 안팎, 위치 오차 0.3~0.5m까지 줄었습니다. 방향 표준편차가 70~86°로 아직 커서 완전히 수렴한 상태는 아니고, 이후 주행하며 좁혀질 것으로 봅니다. 한 바퀴만 돌았을 때는 잘못 수렴하거나 Spin이 중단되어 불안정했습니다.
+- **결과 분석** : Spin만으로는 100° 넘게 틀렸던 90° 오차가, 파티클을 지도 전체에 다시 뿌린 뒤 두 바퀴 돌자 방향 오차 10도 안팎, 위치 오차 0.3~0.5m까지 줄었습니다. 방향 표준편차가 70-86도로 아직 커서 완전히 수렴한 상태는 아니고, 이후 주행하며 좁혀질 것으로 봅니다. 한 바퀴만 돌았을 때는 잘못 수렴하거나 Spin이 중단되어 불안정했습니다.
 - Spin 중단(703)은 `gz`로 순간이동시킨 이동을 바퀴 오도메트리가 모르기 때문에, local costmap에 남은 장애물이 로봇 주변의 엉뚱한 곳에 남아 충돌로 판단된 것으로 추정합니다. 이후 되돌린 직후 costmap을 비우는 단계를 추가했습니다.
 
 ### 6.4 테스트 3 : 시나리오 A에서 경로 계획 실패가 나는 조건 (원본 트리)
