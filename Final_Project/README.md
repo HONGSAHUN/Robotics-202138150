@@ -26,7 +26,7 @@ Gazebo 시뮬레이션에서 완성한 자율주행 파이프라인(SLAM, AMCL, 
 
 ```bash
 git clone https://github.com/HONGSAHUN/Robotics-202138150.git
-cd Robotics-202138150/FinalProject/robot_navigation
+cd Robotics-202138150/Final_Project/robot_navigation
 
 mkdir -p ~/robot_navigation/colcon_ws/{src,behavior_trees,map,rviz} ~/robot_navigation/scripts
 cp -r colcon_ws/src/final_project ~/robot_navigation/colcon_ws/src/
@@ -249,7 +249,7 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 ### 6.3 파일 구조
 
 ```text
-FinalProject/
+Final_Project/
 ├── docs/
 │   ├── images/              # project1.png (알고리즘), project2.png (BT), FSM_image.jpg, custom_map.png, narrow_map.png, final_map.png
 │   ├── videos/              # project1, obstacle_avoider_mapping, costmap_and_mppi, project2
