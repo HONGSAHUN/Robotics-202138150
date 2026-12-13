@@ -1,0 +1,55 @@
+[component_container_isolated-1] [INFO] [1796797451.849420870] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796797451.849477626] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 445.318000 but the latest data is at time 445.300000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796797451.849485002] [amcl]: Setting pose (445.318000): 1.747 -0.563 1.870
+[component_container_isolated-1] [INFO] [1796797455.771785009] [bt_navigator]: Begin navigating from current location (1.69, -0.54) to (0.47, 0.26)
+[component_container_isolated-1] [WARN] [1796797455.772595599] [planner_server]: GridBased plugin failed to plan from (1.69, -0.54) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797455.776004353] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797455.794145994] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797456.455366828] [planner_server]: GridBased plugin failed to plan from (1.69, -0.54) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797456.455403082] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797456.480779206] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-1] [INFO] [1796797456.481142038] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797457.462251551] [planner_server]: GridBased plugin failed to plan from (1.69, -0.54) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797457.462282888] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797457.472407814] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797458.456360175] [planner_server]: GridBased plugin failed to plan from (1.69, -0.54) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797458.456396721] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797458.473196778] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796797458.473282746] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-1] [INFO] [1796797460.574968597] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [WARN] [1796797460.593658883] [planner_server]: GridBased plugin failed to plan from (1.58, -0.50) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797460.593693387] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797460.612427637] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797461.454774555] [planner_server]: GridBased plugin failed to plan from (1.45, -0.48) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797461.454803434] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797461.472767771] [behavior_server]: Running wait
+[component_container_isolated-1] [INFO] [1796797467.273128358] [behavior_server]: wait completed successfully
+[component_container_isolated-1] [WARN] [1796797467.293141022] [planner_server]: GridBased plugin failed to plan from (1.35, -0.48) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797467.293189736] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797467.304170682] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797467.454956453] [planner_server]: GridBased plugin failed to plan from (1.35, -0.48) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797467.454992208] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797467.474354796] [behavior_server]: Running backup
+[component_container_isolated-1] [INFO] [1796797469.874671362] [behavior_server]: backup completed successfully
+[component_container_isolated-1] [WARN] [1796797469.893048601] [planner_server]: GridBased plugin failed to plan from (1.63, -0.34) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797469.893671507] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797469.915644210] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797470.456691371] [planner_server]: GridBased plugin failed to plan from (1.64, -0.34) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797470.456721917] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797470.473237278] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-1] [INFO] [1796797470.473376336] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797471.451415498] [planner_server]: GridBased plugin failed to plan from (1.49, -0.33) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797471.451462962] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797471.462371084] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797472.453007595] [planner_server]: GridBased plugin failed to plan from (1.49, -0.33) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797472.453055142] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797472.473025468] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796797472.473074765] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-1] [INFO] [1796797474.574004364] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [WARN] [1796797474.593963121] [planner_server]: GridBased plugin failed to plan from (1.37, -0.38) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797474.593998459] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796797474.602936234] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796797475.453880814] [planner_server]: GridBased plugin failed to plan from (1.08, -0.38) to (0.47, 0.26): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796797475.453986493] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [WARN] [1796797475.482018017] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [ERROR] [1796797475.482063564] [bt_navigator]: Goal failed

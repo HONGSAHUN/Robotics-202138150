@@ -1,0 +1,836 @@
+[INFO] [launch]: All log files can be found below /home/sahun/.ros/log/2026-12-09-20-41-13-706607-sahun-QEMU-Virtual-Machine-2502
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container_isolated-1]: process started with pid [2520]
+[component_container_isolated-1] [INFO] [1796816474.623721480] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[component_container_isolated-1] [INFO] [1796816474.635270961] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1796816474.635387820] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1796816474.643661530] [controller_server]: 
+[component_container_isolated-1] 	controller_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.661695577] [controller_server]: Creating controller server
+[component_container_isolated-1] [INFO] [1796816474.667490788] [local_costmap.local_costmap]: 
+[component_container_isolated-1] 	local_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.669215604] [local_costmap.local_costmap]: Creating Costmap
+[component_container_isolated-1] [INFO] [1796816474.671068290] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libmap_server_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.694943414] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-1] [INFO] [1796816474.694970445] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-1] [INFO] [1796816474.694973467] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1796816474.694975578] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1796816474.701768290] [map_server]: 
+[component_container_isolated-1] 	map_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.701861181] [map_server]: Creating
+[component_container_isolated-1] [INFO] [1796816474.702747991] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libamcl_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.708054159] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-1] [INFO] [1796816474.708078623] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-1] [INFO] [1796816474.716199709] [amcl]: 
+[component_container_isolated-1] 	amcl lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.718605435] [amcl]: Creating
+[component_container_isolated-1] [INFO] [1796816474.722477464] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.725712668] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1796816474.725736057] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1796816474.728952840] [smoother_server]: 
+[component_container_isolated-1] 	smoother_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.729783436] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.730931492] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-1] [INFO] [1796816474.731547453] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1796816474.731557098] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1796816474.737653169] [lifecycle_manager_localization]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.740982755] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.742101048] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[component_container_isolated-1] [INFO] [1796816474.746849704] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1796816474.746931666] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1796816474.748608795] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.748658676] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.748727185] [map_server]: Configuring
+[component_container_isolated-1] [INFO] [1796816474.748756120] [map_io]: Loading yaml file: /home/sahun/robot_navigation/colcon_ws/map/custom_world.yaml
+[component_container_isolated-1] [INFO] [1796816474.749804745] [map_io]: resolution: 0.05
+[component_container_isolated-1] [INFO] [1796816474.749836743] [map_io]: origin[0]: -2.383
+[component_container_isolated-1] [INFO] [1796816474.749840428] [map_io]: origin[1]: -2.378
+[component_container_isolated-1] [INFO] [1796816474.749843698] [map_io]: origin[2]: 0
+[component_container_isolated-1] [INFO] [1796816474.749846596] [map_io]: free_thresh: 0.196
+[component_container_isolated-1] [INFO] [1796816474.749849079] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [INFO] [1796816474.749853922] [map_io]: mode: trinary
+[component_container_isolated-1] [INFO] [1796816474.749857275] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [1796816474.752423781] [map_io]: Loading image_file: /home/sahun/robot_navigation/colcon_ws/map/custom_world.pgm
+[component_container_isolated-1] [INFO] [1796816474.752949956] [map_io]: Read map /home/sahun/robot_navigation/colcon_ws/map/custom_world.pgm: 96 X 95 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1796816474.754259991] [planner_server]: 
+[component_container_isolated-1] 	planner_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.754437743] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.754796101] [amcl]: Configuring
+[component_container_isolated-1] [INFO] [1796816474.754860802] [amcl]: initTransforms
+[component_container_isolated-1] [INFO] [1796816474.755663746] [planner_server]: Creating
+[component_container_isolated-1] [INFO] [1796816474.758482845] [amcl]: initPubSub
+[component_container_isolated-1] [INFO] [1796816474.760050690] [amcl]: Subscribed to map topic.
+[component_container_isolated-1] [INFO] [1796816474.763133808] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.763185263] [map_server]: Activating
+[component_container_isolated-1] [INFO] [1796816474.763235185] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816474.763613786] [amcl]: Received a 96 X 95 map @ 0.050 m/pix
+[component_container_isolated-1] [INFO] [1796816474.766482353] [global_costmap.global_costmap]: 
+[component_container_isolated-1] 	global_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.767172122] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.774051929] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[component_container_isolated-1] [INFO] [1796816474.778047440] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-1] [INFO] [1796816474.778074761] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-1] [INFO] [1796816474.783854821] [route_server]: 
+[component_container_isolated-1] 	route_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.786862807] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[component_container_isolated-1] [INFO] [1796816474.788509303] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1796816474.788524951] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1796816474.794075681] [behavior_server]: 
+[component_container_isolated-1] 	behavior_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.799596855] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[component_container_isolated-1] [INFO] [1796816474.807819814] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1796816474.807844610] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1796816474.816690195] [bt_navigator]: 
+[component_container_isolated-1] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.817809192] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.820558333] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[component_container_isolated-1] [INFO] [1796816474.824082642] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1796816474.824100069] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1796816474.829661728] [waypoint_follower]: 
+[component_container_isolated-1] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.832281012] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.837699899] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[component_container_isolated-1] [INFO] [1796816474.839522366] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1796816474.839545755] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1796816474.846848415] [velocity_smoother]: 
+[component_container_isolated-1] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.849587331] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[component_container_isolated-1] [INFO] [1796816474.854847757] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1796816474.854872594] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1796816474.861030551] [collision_monitor]: 
+[component_container_isolated-1] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.865873299] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[component_container_isolated-1] [INFO] [1796816474.867124801] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816474.867140987] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.867236982] [amcl]: Activating
+[component_container_isolated-1] [INFO] [1796816474.867254658] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816474.871725138] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-1] [INFO] [1796816474.871748982] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-1] [INFO] [1796816474.885073906] [docking_server]: 
+[component_container_isolated-1] 	docking_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1796816474.885106898] [docking_server]: Creating docking_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.889061800] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1796816474.889083491] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1796816474.900088459] [lifecycle_manager_navigation]: Creating
+[component_container_isolated-1] [INFO] [1796816474.901425236] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1796816474.907404490] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.907432142] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.907517044] [controller_server]: Configuring controller interface
+[component_container_isolated-1] [INFO] [1796816474.907526896] [controller_server]: getting progress checker plugins..
+[component_container_isolated-1] [INFO] [1796816474.907864391] [controller_server]: getting goal checker plugins..
+[component_container_isolated-1] [INFO] [1796816474.908040528] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container_isolated-1] [INFO] [1796816474.908060605] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1796816474.910949455] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container_isolated-1] [INFO] [1796816474.917932006] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1796816474.928614671] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container_isolated-1] [INFO] [1796816474.928845781] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1796816474.929959644] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1796816474.936839617] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-1] [INFO] [1796816474.937684701] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container_isolated-1] [INFO] [1796816474.939861015] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-1] [INFO] [1796816474.940729446] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-1] [INFO] [1796816474.944010144] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[component_container_isolated-1] [INFO] [1796816474.950118716] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[component_container_isolated-1] [INFO] [1796816474.958552709] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[component_container_isolated-1] [INFO] [1796816474.958580485] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[component_container_isolated-1] [INFO] [1796816474.960470219] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[component_container_isolated-1] [INFO] [1796816474.960483507] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[component_container_isolated-1] [INFO] [1796816474.960855237] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[component_container_isolated-1] [INFO] [1796816474.960864012] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[component_container_isolated-1] [INFO] [1796816474.961186026] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[component_container_isolated-1] [INFO] [1796816474.961191904] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[component_container_isolated-1] [INFO] [1796816474.962050318] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[component_container_isolated-1] [INFO] [1796816474.962056403] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[component_container_isolated-1] [INFO] [1796816474.962474412] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[component_container_isolated-1] [INFO] [1796816474.963626152] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[component_container_isolated-1] [INFO] [1796816474.963635424] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[component_container_isolated-1] [INFO] [1796816474.964182338] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[component_container_isolated-1] [INFO] [1796816474.964190038] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[component_container_isolated-1] [INFO] [1796816474.965921767] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816474.970761948] [MPPIController]: Configured MPPI Controller: FollowPath
+[component_container_isolated-1] [INFO] [1796816474.970776312] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-1] [INFO] [1796816474.974927966] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-1] [INFO] [1796816474.974986416] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.975002312] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.976134803] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.976564072] [smoother_server]: Configuring smoother server
+[component_container_isolated-1] [INFO] [1796816474.979691690] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-1] [INFO] [1796816474.983217737] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-1] [INFO] [1796816474.988435898] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816474.989101078] [planner_server]: Configuring
+[component_container_isolated-1] [INFO] [1796816474.989125915] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1796816474.992476074] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-1] [INFO] [1796816474.993728032] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-1] [INFO] [1796816474.994008112] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-1] [INFO] [1796816474.994021607] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1796816474.995235937] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1796816475.000665048] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1796816475.000684711] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1796816475.002473211] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1796816475.012519579] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 96 X 95 at 0.050000 m/pix
+[component_container_isolated-1] [INFO] [1796816475.015566612] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container_isolated-1] [INFO] [1796816475.015589440] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1796816475.017180941] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-1] [INFO] [1796816475.022099662] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.022167357] [route_server]: Configuring
+[component_container_isolated-1] [INFO] [1796816475.050979692] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container_isolated-1] [INFO] [1796816475.051006455] [route_server]: Configuring geojson graph file loader
+[component_container_isolated-1] [INFO] [1796816475.051011593] [route_server]: No graph file provided to load yet.
+[component_container_isolated-1] [INFO] [1796816475.052714870] [amcl]: createLaserObject
+[component_container_isolated-1] [INFO] [1796816475.056629472] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container_isolated-1] [INFO] [1796816475.056659177] [route_server]: Configuring distance scorer.
+[component_container_isolated-1] [INFO] [1796816475.058100539] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container_isolated-1] [INFO] [1796816475.058115246] [route_server]: Configuring costmap scorer.
+[component_container_isolated-1] [INFO] [1796816475.065988903] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container_isolated-1] [INFO] [1796816475.066273687] [route_server]: Configuring Adjust speed limit operation.
+[component_container_isolated-1] [INFO] [1796816475.066685493] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container_isolated-1] [INFO] [1796816475.066692536] [route_server]: Configuring Rerouting service operation.
+[component_container_isolated-1] [INFO] [1796816475.067276232] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container_isolated-1] [INFO] [1796816475.067568597] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container_isolated-1] [INFO] [1796816475.073956024] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.074055826] [behavior_server]: Configuring
+[component_container_isolated-1] [INFO] [1796816475.076770183] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container_isolated-1] [INFO] [1796816475.079079446] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container_isolated-1] [INFO] [1796816475.081163209] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container_isolated-1] [INFO] [1796816475.082987708] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container_isolated-1] [INFO] [1796816475.085921930] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container_isolated-1] [INFO] [1796816475.088380834] [behavior_server]: Configuring spin
+[component_container_isolated-1] [INFO] [1796816475.090195764] [behavior_server]: Configuring backup
+[component_container_isolated-1] [INFO] [1796816475.091883630] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-1] [INFO] [1796816475.093098955] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-1] [INFO] [1796816475.095489584] [behavior_server]: Configuring wait
+[component_container_isolated-1] [INFO] [1796816475.097850467] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.098012331] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-1] [INFO] [1796816475.103817553] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.103910188] [collision_monitor]: Configuring
+[component_container_isolated-1] [INFO] [1796816475.114636078] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-1] [INFO] [1796816475.117124894] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-1] [INFO] [1796816475.117907284] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container_isolated-1] [INFO] [1796816475.121979606] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[component_container_isolated-1] [INFO] [1796816475.127038855] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.127104188] [bt_navigator]: Configuring
+[component_container_isolated-1] [INFO] [1796816475.128177701] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container_isolated-1] [INFO] [1796816475.262436239] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container_isolated-1] [INFO] [1796816475.287886555] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.287996550] [waypoint_follower]: Configuring
+[component_container_isolated-1] [INFO] [1796816475.301867204] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-1] [INFO] [1796816475.302831551] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.302908733] [docking_server]: Configuring docking_server
+[component_container_isolated-1] [INFO] [1796816475.302971292] [docking_server]: Controller frequency set to 50.0000Hz
+[component_container_isolated-1] [INFO] [1796816475.328123773] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container_isolated-1] [WARN] [1796816475.344173395] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container_isolated-1] [INFO] [1796816475.344224477] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container_isolated-1] [INFO] [1796816475.345640112] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.345996361] [controller_server]: Activating
+[component_container_isolated-1] [INFO] [1796816475.346138795] [local_costmap.local_costmap]: Activating
+[component_container_isolated-1] [INFO] [1796816475.346180721] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1796816475.346584573] [local_costmap.local_costmap]: start
+[component_container_isolated-1] [WARN] [1796816475.548193239] [controller_server]: Parameter controller_server.verbose not found
+[component_container_isolated-1] [INFO] [1796816475.549212935] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816475.549475886] [MPPIController]: Activated MPPI Controller: FollowPath
+[component_container_isolated-1] [INFO] [1796816475.549545860] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816475.655450892] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816475.655487681] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.655767618] [smoother_server]: Activating
+[component_container_isolated-1] [INFO] [1796816475.655791232] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816475.763136134] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816475.763242110] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816475.763492218] [planner_server]: Activating
+[component_container_isolated-1] [INFO] [1796816475.763530954] [global_costmap.global_costmap]: Activating
+[component_container_isolated-1] [INFO] [1796816475.763537707] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1796816475.763547692] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816476.263655824] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816476.763693739] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816477.142632370] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816477.263811947] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816477.763619620] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816478.263681479] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816478.763808103] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816479.263702005] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816479.403528557] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816479.763656551] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816480.263673353] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816480.763767520] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816481.263705397] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816481.617171279] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816481.763655856] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816482.265774488] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816482.763626285] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816483.263691946] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816483.763851467] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816484.148455415] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816484.263910390] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816484.763721114] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816485.263725055] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816485.764135496] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816486.263634440] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816486.607046197] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816486.763675424] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816487.263837237] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816487.763683157] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816488.263671284] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816488.766175206] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [WARN] [1796816489.177739557] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[component_container_isolated-1] [INFO] [1796816489.265111110] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816489.763628173] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816490.263944371] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816490.763683356] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816491.263629146] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1796816491.310649482] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816491.310784391] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 25.955000 but the latest data is at time 25.940000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816491.310801671] [amcl]: Setting pose (25.955000): -2.040 -0.646 0.025
+[component_container_isolated-1] [INFO] [1796816491.763810987] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 26.340000 but the earliest data is at time 27.000000, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-1] [INFO] [1796816492.263810391] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 26.800000 but the earliest data is at time 27.000000, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-1] [INFO] [1796816492.763762704] [global_costmap.global_costmap]: start
+[component_container_isolated-1] [INFO] [1796816493.814497741] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1796816493.816572796] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816493.919700842] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816493.919736532] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816493.920053702] [route_server]: Activating
+[component_container_isolated-1] [INFO] [1796816493.920155066] [route_server]: Creating bond (route_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.027003763] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.027045286] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.027351940] [behavior_server]: Activating
+[component_container_isolated-1] [INFO] [1796816494.027373263] [behavior_server]: Activating spin
+[component_container_isolated-1] [INFO] [1796816494.027399710] [behavior_server]: Activating backup
+[component_container_isolated-1] [INFO] [1796816494.027427489] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-1] [INFO] [1796816494.027457267] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-1] [INFO] [1796816494.027496833] [behavior_server]: Activating wait
+[component_container_isolated-1] [INFO] [1796816494.027525736] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.130240451] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.130276018] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.131870340] [velocity_smoother]: Activating
+[component_container_isolated-1] [INFO] [1796816494.132016816] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.236399528] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.236435803] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.236709846] [collision_monitor]: Activating
+[component_container_isolated-1] [INFO] [1796816494.236884185] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.345478705] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.345521394] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.346485751] [bt_navigator]: Activating
+[component_container_isolated-1] [INFO] [1796816494.405255536] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.521119611] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.521147474] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.525174782] [waypoint_follower]: Activating
+[component_container_isolated-1] [INFO] [1796816494.525450741] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.638575677] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.638606163] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.639074494] [docking_server]: Activating docking_server
+[component_container_isolated-1] [INFO] [1796816494.649700534] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1796816494.752751847] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[component_container_isolated-1] [INFO] [1796816494.752808904] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1796816494.752813694] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1796816506.622623737] [bt_navigator]: Begin navigating from current location (-1.92, -0.58) to (0.17, 0.40)
+[component_container_isolated-1] [INFO] [1796816506.634407486] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [WARN] [1796816506.634447088] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-1] [WARN] [1796816506.634454875] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[component_container_isolated-1] [INFO] [1796816507.684792898] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816508.684613179] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816509.734597344] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816509.993190671] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816510.000199852] [controller_server]: Optimizer reset
+[component_container_isolated-1] [WARN] [1796816510.000467553] [controller_server]: Optimizer fail to compute path
+[component_container_isolated-1] [INFO] [1796816510.734681983] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816511.784671961] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816512.784700033] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816513.784625695] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816514.834876353] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816515.834717425] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816516.884581257] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816517.884807102] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816518.935393368] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816519.941426956] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816520.984953795] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816521.985552302] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816522.634750514] [controller_server]: Reached the goal!
+[component_container_isolated-1] [INFO] [1796816522.635095836] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816522.663132836] [bt_navigator]: Goal succeeded
+[component_container_isolated-1] [INFO] [1796816535.246491168] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816535.246596566] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 64.196000 but the latest data is at time 64.180000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816535.246610355] [amcl]: Setting pose (64.196000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816535.747108275] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816535.747162849] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 64.649000 but the latest data is at time 64.640000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816535.747169097] [amcl]: Setting pose (64.649000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816536.248363911] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816536.248509386] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 65.096000 but the latest data is at time 65.080000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816536.248518676] [amcl]: Setting pose (65.096000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816565.274961457] [bt_navigator]: Begin navigating from current location (-1.89, -0.43) to (-0.21, 0.57)
+[component_container_isolated-1] [INFO] [1796816565.286583112] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [INFO] [1796816566.337088705] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816567.387056324] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [WARN] [1796816568.356955684] [planner_server]: GridBased plugin failed to plan from (-1.48, -0.63) to (-0.21, 0.57): "Failed to create plan with tolerance of: 0.500000"
+[component_container_isolated-1] [WARN] [1796816568.356995084] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796816568.376802489] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1796816568.767628513] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.9412 Hz
+[component_container_isolated-1] [INFO] [1796816568.837069047] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816569.837574354] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816570.837232458] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816571.887165155] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816572.887152597] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816573.937068504] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816574.937133384] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816575.987097061] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816576.987489129] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816577.737202913] [controller_server]: Reached the goal!
+[component_container_isolated-1] [INFO] [1796816577.738594998] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816577.765740280] [bt_navigator]: Goal succeeded
+[component_container_isolated-1] [INFO] [1796816586.015056607] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816586.015130501] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 108.633000 but the latest data is at time 108.620000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816586.015147495] [amcl]: Setting pose (108.633000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816586.516804503] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816586.516869941] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 109.085000 but the latest data is at time 109.080000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816586.516893850] [amcl]: Setting pose (109.085000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816587.016897944] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1796816587.016933767] [amcl]: Setting pose (109.520000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816593.475521220] [bt_navigator]: Begin navigating from current location (-1.88, -0.46) to (-0.41, 0.91)
+[component_container_isolated-1] [INFO] [1796816593.498796653] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [INFO] [1796816594.548982671] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816595.549099438] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816596.599119022] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816597.598967356] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816598.649192828] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816599.649513065] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816600.699164316] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816601.699183435] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816602.749012127] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816603.749126197] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816604.749021636] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816605.751392547] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1796816606.399191101] [controller_server]: Reached the goal!
+[component_container_isolated-1] [INFO] [1796816606.400096388] [controller_server]: Optimizer reset
+[component_container_isolated-1] [INFO] [1796816606.425979134] [bt_navigator]: Goal succeeded
+[component_container_isolated-1] [INFO] [1796816610.652680535] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816610.652761767] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 130.470000 but the latest data is at time 130.460000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816610.652776139] [amcl]: Setting pose (130.470000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816611.154504660] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816611.154564521] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 130.924000 but the latest data is at time 130.920000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816611.154570437] [amcl]: Setting pose (130.924000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816611.654805237] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816611.655107878] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 131.361000 but the latest data is at time 131.360000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816611.655116584] [amcl]: Setting pose (131.361000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816668.374017394] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816668.374145082] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 181.296000 but the latest data is at time 181.280000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816668.374163953] [amcl]: Setting pose (181.296000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816668.876587185] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816668.876647967] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 181.732000 but the latest data is at time 181.720000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816668.876655382] [amcl]: Setting pose (181.733000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816669.375766837] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816669.375820703] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 182.160000 but the latest data is at time 182.140000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816669.375826910] [amcl]: Setting pose (182.160000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816688.769856309] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796816688.771199844] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796816696.172639249] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796816723.409879735] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816723.410013172] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 229.602000 but the latest data is at time 229.600000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816723.410028795] [amcl]: Setting pose (229.602000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796816723.912627624] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1796816723.912659244] [amcl]: Setting pose (230.060000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796816724.412910214] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816724.412981370] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 230.490000 but the latest data is at time 230.480000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816724.412987994] [amcl]: Setting pose (230.490000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796816738.006202613] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796816738.006367170] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796816745.406524210] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796816793.419222777] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816793.419389585] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 289.938000 but the latest data is at time 289.920000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816793.419404124] [amcl]: Setting pose (289.938000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816793.927667633] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816793.927724833] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 290.384000 but the latest data is at time 290.380000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816793.927732790] [amcl]: Setting pose (290.386000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816794.421871897] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1796816794.422238923] [amcl]: Setting pose (290.800000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816799.200055905] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816799.200104647] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 294.938000 but the latest data is at time 294.920000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816799.200111354] [amcl]: Setting pose (294.938000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816799.701228984] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816799.701763568] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 295.365000 but the latest data is at time 295.360000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816799.701787315] [amcl]: Setting pose (295.365000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816800.201506036] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816800.201564277] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 295.790000 but the latest data is at time 295.780000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816800.201571067] [amcl]: Setting pose (295.790000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816832.832537715] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816832.832840543] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 324.136000 but the latest data is at time 324.120000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816832.832849625] [amcl]: Setting pose (324.136000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816833.333442435] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816833.334421660] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 324.572000 but the latest data is at time 324.560000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816833.334431533] [amcl]: Setting pose (324.572000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816833.833211456] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816833.833570734] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 325.028000 but the latest data is at time 325.020000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816833.833646014] [amcl]: Setting pose (325.028000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816853.998356088] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796816853.998445491] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796816861.498672894] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796816885.241008854] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1796816885.241073386] [amcl]: Setting pose (369.260000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816885.741615437] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816885.741729169] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 369.691000 but the latest data is at time 369.680000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816885.741743126] [amcl]: Setting pose (369.692000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816886.241997388] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816886.242060212] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 370.123000 but the latest data is at time 370.120000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816886.242069043] [amcl]: Setting pose (370.123000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816893.516765058] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816893.516815550] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 376.450000 but the latest data is at time 376.440000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816893.516822633] [amcl]: Setting pose (376.450000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796816894.017721964] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816894.017778705] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 376.898000 but the latest data is at time 376.880000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816894.017785287] [amcl]: Setting pose (376.898000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796816894.518455987] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816894.518509437] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 377.308000 but the latest data is at time 377.300000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816894.518515811] [amcl]: Setting pose (377.308000): -2.000 -0.500 1.571
+[component_container_isolated-1] [WARN] [1796816894.764109203] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[component_container_isolated-1] [INFO] [1796816903.532552733] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796816903.532636220] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796816911.032879412] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796816983.315051904] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816983.315208318] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 454.054000 but the latest data is at time 454.040000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816983.315225957] [amcl]: Setting pose (454.054000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816983.803449965] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816983.803515808] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 454.476000 but the latest data is at time 454.460000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816983.803522730] [amcl]: Setting pose (454.476000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816984.303068818] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816984.303496439] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 454.909000 but the latest data is at time 454.900000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816984.303505863] [amcl]: Setting pose (454.909000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796816990.933616079] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816990.933683501] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 460.601000 but the latest data is at time 460.600000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816990.933695968] [amcl]: Setting pose (460.601000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816991.433959063] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816991.434016853] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 461.057000 but the latest data is at time 461.040000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816991.434023482] [amcl]: Setting pose (461.057000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816991.933909387] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796816991.933962924] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 461.479000 but the latest data is at time 461.460000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796816991.933969220] [amcl]: Setting pose (461.479000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796816997.823860741] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796816997.824234477] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817005.324881506] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817015.272224577] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817015.272277810] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 481.638000 but the latest data is at time 481.620000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817015.272284230] [amcl]: Setting pose (481.638000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817015.776929543] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817015.777557260] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 482.085000 but the latest data is at time 482.080000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817015.777565973] [amcl]: Setting pose (482.085000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817016.278537904] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817016.278779935] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 482.510000 but the latest data is at time 482.500000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817016.278805947] [amcl]: Setting pose (482.517000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817025.000393959] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817025.000505130] [behavior_server]: Turning 3.14 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817028.900802211] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817037.003603933] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817037.003751275] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817044.504116764] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817085.502870008] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817085.503004197] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 541.827000 but the latest data is at time 541.820000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817085.503020450] [amcl]: Setting pose (541.827000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817086.002811841] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817086.002916526] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 542.264000 but the latest data is at time 542.260000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817086.002928903] [amcl]: Setting pose (542.264000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817086.502812415] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817086.502877384] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 542.696000 but the latest data is at time 542.680000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817086.502883885] [amcl]: Setting pose (542.696000): -2.000 -0.500 0.000
+[component_container_isolated-1] [WARN] [1796817086.764103637] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[component_container_isolated-1] [INFO] [1796817099.466979191] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817099.467038408] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 553.937000 but the latest data is at time 553.920000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817099.467166801] [amcl]: Setting pose (553.937000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817099.969067061] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817099.969128944] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 554.364000 but the latest data is at time 554.360000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817099.969136195] [amcl]: Setting pose (554.364000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817100.467494768] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817100.467557068] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 554.794000 but the latest data is at time 554.780000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817100.467563986] [amcl]: Setting pose (554.794000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817116.185645223] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817116.187501516] [behavior_server]: Turning 3.14 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817120.088006459] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817147.615024717] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817147.615144976] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 595.645000 but the latest data is at time 595.640000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817147.615160185] [amcl]: Setting pose (595.645000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817148.114947608] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817148.115517692] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 596.096000 but the latest data is at time 596.080000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817148.115526943] [amcl]: Setting pose (596.096000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817148.614952783] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817148.615078459] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 596.516000 but the latest data is at time 596.500000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817148.615960526] [amcl]: Setting pose (596.517000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817152.221922397] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817152.222026613] [behavior_server]: Turning 3.14 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817156.322194353] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817184.383943240] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817184.384054704] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 627.301000 but the latest data is at time 627.280000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817184.384069288] [amcl]: Setting pose (627.301000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817184.883779486] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817184.883844073] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 627.736000 but the latest data is at time 627.720000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817184.883852865] [amcl]: Setting pose (627.736000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817185.383665502] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817185.383732005] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 628.169000 but the latest data is at time 628.160000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817185.383740797] [amcl]: Setting pose (628.169000): -2.000 -0.500 0.349
+[component_container_isolated-1] [INFO] [1796817199.463659332] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817199.463758295] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817206.964071765] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817240.909701246] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817240.909842505] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 675.706000 but the latest data is at time 675.700000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817240.909861715] [amcl]: Setting pose (675.706000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817241.410938748] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817241.410986251] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 676.152000 but the latest data is at time 676.140000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817241.410992460] [amcl]: Setting pose (676.152000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817241.910093625] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817241.910142836] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 676.542000 but the latest data is at time 676.540000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817241.910159462] [amcl]: Setting pose (676.543000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817257.132592739] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817257.132654368] [behavior_server]: Turning 3.14 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817261.032965095] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817270.008709540] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817270.008802421] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 700.743000 but the latest data is at time 700.740000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817270.008815921] [amcl]: Setting pose (700.743000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817270.514716789] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817270.514784335] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 701.188000 but the latest data is at time 701.180000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817270.514792252] [amcl]: Setting pose (701.188000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817271.013778716] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817271.013833261] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 701.623000 but the latest data is at time 701.620000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817271.013839595] [amcl]: Setting pose (701.623000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817278.454913777] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817278.455000782] [behavior_server]: Turning 3.14 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817282.355186910] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817301.559524581] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817301.559572334] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 727.785000 but the latest data is at time 727.780000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817301.559585251] [amcl]: Setting pose (727.785000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817302.057198410] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817302.057254954] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 728.224000 but the latest data is at time 728.220000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817302.057262038] [amcl]: Setting pose (728.224000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817302.555594230] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817302.555661525] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 728.642000 but the latest data is at time 728.640000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817302.555668567] [amcl]: Setting pose (728.642000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817310.869780951] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817310.869870914] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 735.844000 but the latest data is at time 735.840000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817310.869884873] [amcl]: Setting pose (735.844000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817311.372197233] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817311.372263070] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 736.275000 but the latest data is at time 736.260000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817311.372270195] [amcl]: Setting pose (736.275000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817311.871488588] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817311.871549091] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 736.704000 but the latest data is at time 736.700000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817311.871556383] [amcl]: Setting pose (736.704000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817317.572752692] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817317.572833821] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817325.173462175] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817433.558820359] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817433.558943697] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 841.109000 but the latest data is at time 841.100000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817433.558960447] [amcl]: Setting pose (841.109000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817434.060663811] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817434.060763981] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 841.548000 but the latest data is at time 841.540000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817434.060786273] [amcl]: Setting pose (841.548000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817434.560599624] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817434.560743587] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 841.970000 but the latest data is at time 841.960000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817434.560756046] [amcl]: Setting pose (841.970000): -2.000 -0.500 0.000
+[component_container_isolated-1] [INFO] [1796817546.855378286] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817546.859467949] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 934.783000 but the latest data is at time 934.780000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817546.859498950] [amcl]: Setting pose (934.783000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817547.345029416] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817547.345086209] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 935.176000 but the latest data is at time 935.160000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817547.345092168] [amcl]: Setting pose (935.177000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817547.847627343] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817547.847693178] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 935.609000 but the latest data is at time 935.600000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817547.847699887] [amcl]: Setting pose (935.609000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817555.355697758] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817555.362799759] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817595.291448891] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817595.293819125] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817602.794213992] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817618.708274703] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817618.708622879] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 996.356000 but the latest data is at time 996.340000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817618.708655255] [amcl]: Setting pose (996.356000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817619.209265218] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817619.209357262] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 996.805000 but the latest data is at time 996.800000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817619.209370637] [amcl]: Setting pose (996.805000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817619.709549583] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817619.709605960] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 997.246000 but the latest data is at time 997.240000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817619.709614210] [amcl]: Setting pose (997.246000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817623.100163447] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817623.100640044] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817627.502412674] [behavior_server]: Canceling spin
+[component_container_isolated-1] [INFO] [1796817627.502451134] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[component_container_isolated-1] [INFO] [1796817633.684962078] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817633.685021080] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1009.274000 but the latest data is at time 1009.260000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817633.685028497] [amcl]: Setting pose (1009.274000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817634.187995452] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1796817634.188630511] [amcl]: Setting pose (1009.700000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817634.685733215] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817634.685797425] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1010.124000 but the latest data is at time 1010.120000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817634.685805550] [amcl]: Setting pose (1010.124000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817639.492484697] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817639.500645258] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817655.662833885] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817655.663609615] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817663.264567009] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817675.012934481] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817675.013033109] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1044.645000 but the latest data is at time 1044.640000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817675.013049568] [amcl]: Setting pose (1044.645000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817675.517583182] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817675.517641392] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1045.087000 but the latest data is at time 1045.080000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817675.517647892] [amcl]: Setting pose (1045.087000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817676.019544351] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817676.019605061] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1045.514000 but the latest data is at time 1045.500000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817676.019612353] [amcl]: Setting pose (1045.514000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817680.613830714] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817680.621767973] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817691.649890238] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817691.650003866] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [WARN] [1796817694.350826359] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-1] [WARN] [1796817694.352289565] [behavior_server]: spin failed
+[component_container_isolated-1] [WARN] [1796817694.352714368] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1796817710.988609287] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817710.988698706] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1075.269000 but the latest data is at time 1075.260000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817710.988714540] [amcl]: Setting pose (1075.269000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817711.489946441] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817711.489997901] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1075.707000 but the latest data is at time 1075.700000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817711.490004068] [amcl]: Setting pose (1075.707000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817711.995610129] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817711.995663922] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1076.161000 but the latest data is at time 1076.160000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817711.995670381] [amcl]: Setting pose (1076.161000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817720.476137252] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817720.485128385] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817728.153897422] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817728.155238486] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817735.756062139] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817741.123529228] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817741.123625924] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817748.623865778] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817761.768941156] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817761.769001940] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1119.136000 but the latest data is at time 1119.120000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817761.769009023] [amcl]: Setting pose (1119.136000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817762.269934709] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817762.270039238] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1119.575000 but the latest data is at time 1119.560000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817762.270051236] [amcl]: Setting pose (1119.575000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817762.769581496] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817762.769645072] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1120.004000 but the latest data is at time 1120.000000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817762.769651988] [amcl]: Setting pose (1120.004000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817765.517803211] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817765.522867319] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817772.683926916] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817772.684575091] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817780.284798827] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817783.284095285] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817783.284523946] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817790.885001528] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817803.298779309] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817803.299042824] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1154.827000 but the latest data is at time 1154.820000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817803.299053281] [amcl]: Setting pose (1154.827000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817803.799505230] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817803.799782160] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1155.279000 but the latest data is at time 1155.260000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817803.799790867] [amcl]: Setting pose (1155.279000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817804.301508398] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817804.301571642] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1155.714000 but the latest data is at time 1155.700000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817804.301578391] [amcl]: Setting pose (1155.714000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817808.336706703] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817808.341102350] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817815.803050671] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817815.803233861] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817823.303538268] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796817840.902139575] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817840.902267023] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1187.312000 but the latest data is at time 1187.300000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817840.902287771] [amcl]: Setting pose (1187.312000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817841.404889106] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817841.404981181] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1187.733000 but the latest data is at time 1187.720000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817841.404995430] [amcl]: Setting pose (1187.733000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817841.902474659] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796817841.902525155] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1188.177000 but the latest data is at time 1188.160000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796817841.902531404] [amcl]: Setting pose (1188.177000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796817844.919825947] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796817844.924465635] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796817850.718800818] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796817850.718864313] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796817858.319008267] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818021.045157600] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818021.046249890] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1340.155000 but the latest data is at time 1340.140000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818021.049025407] [amcl]: Setting pose (1340.156000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818021.545888860] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818021.545943067] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1340.576000 but the latest data is at time 1340.560000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818021.545949400] [amcl]: Setting pose (1340.576000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818022.050986834] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818022.051079622] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1341.010000 but the latest data is at time 1341.000000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818022.051091830] [amcl]: Setting pose (1341.010000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818026.372283558] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796818026.378178999] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796818053.503251819] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818053.503465270] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818061.004503393] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818065.422070118] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818065.422138741] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818073.022474844] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818094.605258766] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818094.605553550] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1403.388000 but the latest data is at time 1403.380000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818094.605567383] [amcl]: Setting pose (1403.388000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818095.105855738] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818095.105914570] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1403.832000 but the latest data is at time 1403.820000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818095.105921570] [amcl]: Setting pose (1403.832000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818095.605936320] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818095.605983736] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1404.259000 but the latest data is at time 1404.240000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818095.605990027] [amcl]: Setting pose (1404.259000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818101.637526016] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796818101.643138032] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796818107.584844572] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818107.584925903] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818115.085164432] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818117.825889783] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818117.826805511] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818125.326941573] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818178.876775890] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818178.877269589] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1475.940000 but the latest data is at time 1475.920000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818178.877286672] [amcl]: Setting pose (1475.940000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818179.377486365] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818179.377540239] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1476.382000 but the latest data is at time 1476.380000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818179.377546405] [amcl]: Setting pose (1476.382000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818179.878497596] [amcl]: initialPoseReceived
+[component_container_isolated-1] [WARN] [1796818179.878552387] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 1476.798000 but the latest data is at time 1476.780000, when looking up transform from frame [base_footprint] to frame [odom])
+[component_container_isolated-1] [INFO] [1796818179.878573303] [amcl]: Setting pose (1476.798000): -2.000 -0.500 1.571
+[component_container_isolated-1] [INFO] [1796818184.548501821] [amcl]: Initializing with uniform distribution
+[component_container_isolated-1] [INFO] [1796818184.553563316] [amcl]: Global initialisation done!
+[component_container_isolated-1] [INFO] [1796818190.353016482] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818190.353098980] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818197.753267472] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818199.593129229] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818199.593191312] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818207.093497673] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818209.060215227] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818209.060263934] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818216.460723438] [behavior_server]: spin completed successfully
+[component_container_isolated-1] [INFO] [1796818218.307489833] [behavior_server]: Running spin
+[component_container_isolated-1] [INFO] [1796818218.307538541] [behavior_server]: Turning 6.28 for spin behavior.
+[component_container_isolated-1] [INFO] [1796818225.710176115] [behavior_server]: spin completed successfully
