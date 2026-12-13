@@ -4,7 +4,9 @@
 
 Gazebo 시뮬레이션에서 완성한 자율주행 파이프라인(SLAM, AMCL, Nav2, Behavior Tree)을 직접 조립한 PCB 로봇에 옮깁니다. 시뮬레이션에서는 Gazebo가 대신 만들어 주던 `/scan`, `/odom`, TF를 실제 로봇에서는 ESP32(MCU)와 PC가 나눠서 만듭니다.
 
-> `<TODO>` 최종 시연 영상 링크 (`docs/videos/final_project.mp4`)
+> 최종 시연 영상 : [`docs/videos/presentation_videos/06_final_project.mp4`](docs/videos/presentation_videos/06_final_project.mp4) (실제 로봇 Goal Pose 주행, 무음)
+>
+> 발표 자료 : [`docs/final.pdf`](docs/final.pdf)
 
 <br>
 
@@ -102,7 +104,7 @@ ros2 run nav2_map_server map_saver_cli -f ~/robot_navigation/colcon_ws/map/final
 - **장애물** : teleop의 `/cmd_vel`은 ESP32로 바로 가므로, 장애물 앞에서 멈추지 않습니다. 장애물 회피는 Nav2(costmap, collision_monitor)로 주행할 때만 동작합니다.
 - **USB 케이블** : 시리얼 방식은 로봇이 노트북과 케이블로 이어져 있으므로, 케이블이 바퀴에 감기지 않게 주행합니다.
 
-> `<TODO>` `final_map` 저장 후 확인
+- **저장한 지도** : `colcon_ws/map/final_map.pgm`, `final_map.yaml` (해상도 0.05 m). USB 케이블 길이 때문에 로봇이 움직일 수 있는 범위가 좁아, 지도는 로봇 주변 일부만 그려졌습니다 (8.3.2).
 
 ### 1.6 실제 로봇 자율주행
 
@@ -230,7 +232,7 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 | 2. 탈출 기재를 포함한 최종 회피 | FSM, 코드 리뷰, `custom_world` 맵핑 영상 | 영상, 지도 완료 (8.1) |
 | 3. `narrow_world` 동서남북 자율주행 | costmap, MPPI 튜닝, 시연 영상 | 완료 (8.2, 9장) |
 | 4. Behavior Tree | 실패 재현, 복구, 스크린샷, 시연 영상 | 완료 (5장) |
-| 5. 로봇 하드웨어 자율주행 | 맵핑, 자율주행, ROS2-MCU 파이프라인, `main.cpp` 리뷰 | `<TODO>` (8.3) |
+| 5. 로봇 하드웨어 자율주행 | 맵핑, 자율주행, ROS2-MCU 파이프라인, `main.cpp` 리뷰 | 완료, 짧은 범위 (8.3) |
 
 ### 6.2 시뮬레이션과 실제 로봇의 역할 분담
 
@@ -249,15 +251,16 @@ RoundRobin (RecoveryActions), 재시도 8회 = ①②③④ 두 바퀴
 ```text
 FinalProject/
 ├── docs/
-│   ├── images/              # project1.png (알고리즘), project2.png (BT)
-│   ├── videos/              # project1, obstacle_avoider_mapping, costmap_and_mppi, project2 (+ <TODO> final_project)
+│   ├── images/              # project1.png (알고리즘), project2.png (BT), FSM_image.jpg, custom_map.png, narrow_map.png, final_map.png
+│   ├── videos/              # project1, obstacle_avoider_mapping, costmap_and_mppi, project2
+│   │   ├── presentation_videos/  # 발표 순서대로 정리한 시연 영상 (06이 최종 실제 로봇 주행)
 │   │   └── narrow_tuning/   # narrow_world 튜닝 실험 E0 ~ E5
-│   └── *.pdf                # <TODO> 발표 자료
+│   └── final.pdf            # 발표 자료
 ├── robot_navigation/
 │   ├── colcon_ws/
 │   │   ├── src/final_project/
 │   │   ├── behavior_trees/nav_to.xml
-│   │   ├── map/             # custom_map, narrow_map (+ <TODO> final_map)
+│   │   ├── map/             # custom_map, narrow_map, final_map (실제 공간)
 │   │   └── rviz/            # final_config.rviz (full_navigation에서 rviz2 -d 로 사용)
 │   ├── firmware/esp32/
 │   └── scripts/             # arduino-ide, groot2, idfsh
@@ -296,7 +299,7 @@ colcon_ws/src/final_project/
 | `odom_dynamic_tf.py` | `/odom`을 구독해 같은 위치와 자세를 `odom → base_footprint` TF로 방송합니다. 261129 `tf_dynamic.py`의 Broadcaster 구조에 타이머 대신 `/odom` 콜백을 넣었습니다. |
 | `nav_bringup_final.launch.py` | Project02 `nav_bringup_bt.launch.py`에서 패키지를 `final_project`로, `use_sim_time` 기본값을 `false`로, `map` 기본값을 `final_map.yaml`로 바꿨습니다. |
 | `full_navigation.launch.py` | 위 둘과 `odom_dynamic_tf`, `rviz2 -d final_config.rviz`를 한 번에 실행합니다. |
-| `nav2_params.yaml` | Project02 파라미터에서 BT 경로만 `colcon_ws/behavior_trees/nav_to.xml`로 바꿨습니다. `<TODO>` PCB 로봇 크기와 모터 속도에 맞게 조정 |
+| `nav2_params.yaml` | Project02 파라미터에서 BT 경로만 `colcon_ws/behavior_trees/nav_to.xml`로 바꿨습니다. 실제 로봇 Goal Pose 주행도 이 값(TurtleBot3 기준)으로 했고, PCB 로봇 크기와 속도에 맞춘 조정은 다음 과제입니다 (10장). |
 | `narrow_world_sim.launch.py` | 9_navigation의 Gazebo 런치에서 월드만 `narrow_world`로 바꾸고 중앙 (0, 0)에 스폰합니다. |
 
 **`odom_dynamic_tf.py`에서 정한 것**
@@ -335,9 +338,9 @@ colcon_ws/src/final_project/
 **실제 로봇에서 확인한 값 (12/13)**
 - 확인함 : 엔코더 부호(앞으로 밀면 `/odom`의 x 증가, `ENC_SIGN_*` 모두 1 그대로), LiDAR 정면 방향(360° 물체 위치가 RViz와 일치, `LIDAR_FRONT_RAW_DEG` 180 그대로), `/cmd_vel` 타입(teleop과 MCU 모두 `geometry_msgs/Twist`, 둘 다 RELIABLE)
 
-> `<TODO>` 아직 확인할 값 : 엔코더 1회전 count(약 8332인지), 바퀴 간격 L 보정(제자리 회전 시 지도에서 벽이 겹치는지), `MAX_WHEEL_SPEED`(최대 PWM일 때 실제 속도), `MOTOR_MIN_PWM`(바퀴가 돌기 시작하는 PWM, 8.3.1의 제자리 회전 문제)
+- 확인하지 못함 (다음 과제) : 엔코더 1회전 count(약 8332인지), 바퀴 간격 L 보정(제자리 회전 시 지도에서 벽이 겹치는지), `MAX_WHEEL_SPEED`(최대 PWM일 때 실제 속도), `MOTOR_MIN_PWM`(바퀴가 돌기 시작하는 PWM, 8.3.1의 제자리 회전 문제)
 
-> `<TODO>` RTOS Task 설명을 실제 실행 결과(주기, 지연) 기준으로 보강
+- 측정한 주기 (USB 시리얼) : `/scan` 약 6.0 Hz, `/odom` 약 20.0 Hz (8.3.1의 ③). Task별 실행 시간과 지연은 재지 않았습니다.
 
 ### 7.3 기타 파일
 - `behavior_trees/nav_to.xml` : Project02에서 수정한 BT (5장)
@@ -363,7 +366,7 @@ colcon_ws/src/final_project/
 - **BACK** : 뒤쪽 ±30°가 0.2 m보다 가까워지거나 0.15 m를 후진하면 멈추고, 더 넓은 쪽으로 90° 회전한 뒤 MOVE로 복귀
 
 <p align="center">
-  <img src="docs/images/obstacle_avoider_fsm.png" width="70%">
+  <img src="docs/images/FSM_image.jpg" width="70%">
 </p>
 
 **맵핑 결과** : 이 코드로 `custom_world.world`를 주행하며 만든 지도가 `colcon_ws/map/custom_map`입니다.
@@ -430,7 +433,7 @@ colcon_ws/src/final_project/
 | ② WiFi 주기 | `/scan` 평균 0.2 ~ 0.7 Hz, 간격 최대 57초. `/odom`도 평균 0.14 Hz, 간격 최대 58초 | `ping` 20회 손실 0%, 지연 평균 91 ms, 최대 284 ms (아이폰 핫스팟). 시리얼 로그에 task watchdog 경고, backtrace가 `publish_scan_if_ready` → `rcl_publish` → `uxr_prepare_output_stream_fragmented` → `uxr_run_session_until_confirm_delivery` | USB 시리얼(460800)로 바꿈 (1.4) |
 | ③ 시리얼 주기 | 정상 | `/scan` 약 6.0 Hz(간격 0.15 ~ 0.20초), `/odom` 약 20.0 Hz(최대 간격 0.091초) | - |
 | ④ `/cmd_vel` | teleop 키로 움직이지 않음 | WASD를 눌렀음. `teleop_twist_keyboard`는 `i`, `j`, `k`, `l` 키를 씀. 타입은 양쪽 `geometry_msgs/Twist` | 키를 바꾸자 `i`(앞), `,`(뒤)는 동작 |
-| ⑤ 제자리 회전 | `j`, `l`(제자리 회전)에서 바퀴가 돌지 않음 | 계산 : teleop 기본 회전 1.0 rad/s면 바퀴 속도 1.0 × 0.145 / 2 ≈ 0.073 m/s, PWM ≈ 0.073 / 0.30 × 180 ≈ 43. 직진 `i`(0.5 m/s)는 최대 속도로 잘려 PWM 180 | `MOTOR_MIN_PWM`이 0이라 데드존 보정이 없음. 낮은 PWM에서 모터가 못 도는 것으로 추정(미확인). `<TODO>` 바퀴가 돌기 시작하는 PWM을 재서 `MOTOR_MIN_PWM`에 반영 |
+| ⑤ 제자리 회전 | `j`, `l`(제자리 회전)에서 바퀴가 돌지 않음 | 계산 : teleop 기본 회전 1.0 rad/s면 바퀴 속도 1.0 × 0.145 / 2 ≈ 0.073 m/s, PWM ≈ 0.073 / 0.30 × 180 ≈ 43. 직진 `i`(0.5 m/s)는 최대 속도로 잘려 PWM 180 | `MOTOR_MIN_PWM`이 0이라 데드존 보정이 없음. 낮은 PWM에서 모터가 못 도는 것으로 추정(미확인). 바퀴가 돌기 시작하는 PWM을 재서 `MOTOR_MIN_PWM`에 반영하는 것은 다음 과제 |
 | ⑥ 방향 | 정상 | 앞으로 밀면 `/odom` x 증가, LiDAR 360° 물체 위치가 RViz와 일치 | - |
 | ⑦ TF | `tf2_echo odom base_footprint`에 값이 안 나옴, RViz에 `Frame [map] does not exist` | `odom → base_footprint`는 MCU가 아니라 PC의 `odom_dynamic_tf`가 만듦. `map`은 SLAM이나 AMCL이 켜져야 생김 | `pcb_robot_state_publisher.launch.py`, `odom_dynamic_tf`를 켜고 Fixed Frame을 `odom`으로 확인 |
 | ⑧ SLAM 시작 | 지도가 로봇 주변만 조금 그려짐 | slam_toolbox 로그에 `Registering sensor: [Custom Described Lidar]`(스캔 수신), 시작할 때 `Message Filter dropping message ... queue is full` 1회, 최대 거리 설정(20 m)이 LiDAR(12 m)보다 크다는 경고 | 로봇이 움직여야 새 스캔이 지도에 들어가므로 천천히 주행하며 맵핑 |
@@ -438,11 +441,31 @@ colcon_ws/src/final_project/
 - **②의 해석(추론)** : `LaserScan`(약 1.5 KB)은 조각으로 나뉘어 RELIABLE로 가므로, `rcl_publish`가 모든 조각의 수신 확인을 받을 때까지 기다립니다. 핫스팟 지연이 크면 이 대기가 몇 초씩 길어지고, 같은 `micro_ros_task`에서 보내는 `/odom`까지 함께 멈춥니다. `/scan`과 `/odom`이 같은 시간대에 함께 끊긴 것(최대 간격 57초, 58초)과 watchdog backtrace가 이 해석과 맞습니다.
 - **시리얼 방식의 한계** : 로봇이 USB 케이블로 노트북에 묶여 이동 범위가 케이블 길이로 제한됩니다.
 
-> `<TODO>` 실제 공간 맵핑 결과 (`final_map`) 이미지
+#### 8.3.2 맵핑과 자율주행 결과
 
-> `<TODO>` 저장한 지도에서 자율주행한 결과
+<p align="center">
+  <img src="docs/images/final_map.png" width="60%">
+  <br>
+  <sub>final_map (실제 공간, 해상도 0.05 m, 4배 확대). 흰색은 빈 공간, 검은색은 벽, 회색은 미확인</sub>
+</p>
 
-> `<TODO>` 시뮬레이션과 다르게 나온 점 (odom 오차, LiDAR 주기, 속도 한계 등)과 원인
+| 단계 | 결과 |
+|---|---|
+| Agent 연결 | 완료 (USB 시리얼) |
+| `/scan`, `/odom` 수신 | 완료 (약 6.0 Hz, 약 20.0 Hz) |
+| TF 트리, teleop 모터 | 완료 (제자리 회전은 8.3.1의 ⑤) |
+| 맵핑, 지도 저장 | 일부만 (로봇 주변) |
+| Goal Pose 자율주행 | 성공, 짧은 범위에서만 |
+
+- **Goal Pose 주행** : 저장한 지도에서 2D Pose Estimate로 초기 위치를 주고 2D Goal Pose로 목표를 줘서, 로봇이 목표까지 주행하는 것을 확인했습니다 (최종 시연 영상). 다만 지도가 로봇 주변만 그려져 목표도 그 안의 짧은 거리에서만 줄 수 있었습니다.
+
+#### 8.3.3 한계와 시뮬레이션과 다르게 나온 점
+
+1. **ESP32 무선 연결 불가** : WiFi(UDP)로는 `/scan`, `/odom`이 수십 초씩 끊겨(8.3.1의 ②) micro-ROS로 쓸 수 없었습니다. 그래서 USB 시리얼(유선)로만 연결했습니다.
+2. **유선으로는 맵 작성이 힘듦** : 유선으로 바꾼 뒤 통신 주기는 정상(8.3.1의 ③)이었지만, 로봇이 USB 케이블로 노트북에 묶여 움직일 수 있는 범위가 케이블 길이로 제한됐습니다. 그래서 지도가 로봇 주변 일부만 그려졌습니다.
+3. **그래서 자율주행은 짧은 범위만** : Goal Pose 주행은 성공했지만, 지도가 작아 짧은 거리에서만 시험했습니다.
+4. **시뮬레이션과 다른 점** : 시뮬레이션은 센서와 통신이 항상 일정했지만, 실제 로봇은 통신 방식(WiFi, 시리얼)에 따라 토픽 주기가 크게 달랐고, 낮은 PWM에서 바퀴가 돌지 않아 제자리 회전이 안 됐습니다(8.3.1의 ⑤). 엔코더 count와 바퀴 간격 보정도 하지 못해 odom 정확도는 확인하지 못했습니다 (7.2).
+5. **다음 과제** : WiFi 연결을 안정시켜(예: `/scan`을 best effort로 보내기) 선 없이 넓게 맵핑하기, `MOTOR_MIN_PWM`과 엔코더 값 보정, `nav2_params.yaml`을 PCB 로봇 크기와 속도에 맞추기
 
 <br>
 
@@ -459,7 +482,7 @@ colcon_ws/src/final_project/
 | 3. narrow_world 동서남북 주행 | `docs/videos/costmap_and_mppi.mp4` | 완료 (최종 값, 5초로 빨리감기, 무음) |
 | 3. 튜닝 과정 (E0 ~ E5) | `docs/videos/narrow_tuning/narrow_E*.mp4` | 완료 (실험별 5초, 무음, E4 동쪽 재측정 포함) |
 | 4. Behavior Tree | `docs/videos/project2.mp4` | 완료 (A1, A2, B2, 무음) |
-| 5. 로봇 하드웨어 자율주행 | `docs/videos/final_project.mp4` | `<TODO>` |
+| 5. 로봇 하드웨어 자율주행 | `docs/videos/presentation_videos/06_final_project.mp4` | 완료 (짧은 범위 Goal Pose 주행, 무음) |
 
 <br>
 
@@ -470,6 +493,6 @@ colcon_ws/src/final_project/
 ## 10. 기타 참고 사항
 
 - `sdkconfig`의 WiFi SSID, 비밀번호, Agent IP는 `YOUR_WIFI_SSID` 같은 값으로 바꿔 올렸습니다. 빌드 전에 `idf.py menuconfig`에서 본인 값으로 넣습니다.
-- `nav2_params.yaml`의 costmap(`robot_radius` 0.22, `inflation_radius` 0.70)과 MPPI(`vx_max` 0.5, `wz_max` 1.9) 값은 시뮬레이션 TurtleBot3 기준입니다. `<TODO>` PCB 로봇 크기와 펌웨어의 최대 속도(0.30 m/s, 1.0 rad/s)에 맞게 조정
-- `/cmd_vel`은 `geometry_msgs/Twist`로 받습니다. teleop에서는 양쪽 모두 `Twist`인 것을 확인했습니다 (8.3.1의 ④). `<TODO>` Nav2 실행 후 `ros2 topic info /cmd_vel -v`로 Nav2가 보내는 타입도 확인
+- `nav2_params.yaml`의 costmap(`robot_radius` 0.22, `inflation_radius` 0.70)과 MPPI(`vx_max` 0.5, `wz_max` 1.9) 값은 시뮬레이션 TurtleBot3 기준입니다. 실제 로봇 Goal Pose 주행도 이 값으로 했고, PCB 로봇 크기와 펌웨어의 최대 속도(0.30 m/s, 1.0 rad/s)에 맞춘 조정은 다음 과제입니다.
+- `/cmd_vel`은 `geometry_msgs/Twist`로 받습니다. teleop에서는 양쪽 모두 `Twist`인 것을 확인했고 (8.3.1의 ④), Nav2로도 Goal Pose 주행이 되었습니다.
 - `3_lidar`는 `/cmd_vel`을 `TwistStamped`로 보내므로, custom_world 맵핑은 Twist bridge로 바꾼 `9_navigation` 런치가 아니라 `6_gazebo` 런치로 실행합니다.
